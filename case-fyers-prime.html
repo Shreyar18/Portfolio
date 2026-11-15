@@ -12,10 +12,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Geist+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261115f" />
-  <link rel="stylesheet" href="case.css?v=20261115f" />
+  <link rel="stylesheet" href="styles.css?v=20261115r" />
+  <link rel="stylesheet" href="case.css?v=20261115r" />
 </head>
-<body class="case-page">
+<body class="case-page framed">
 
   <!-- Reading progress -->
   <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -23,37 +23,25 @@
   <a class="skip" href="#overview">Skip to content</a>
 
   <!-- NAV -->
-  <header class="nav" id="nav">
-    <a href="index.html#home" class="nav__logo" aria-label="Shreya R — home">
-      <span class="nav__mark" aria-hidden="true">sr</span><span class="nav__dot" aria-hidden="true"></span>
+  <header class="nav nav--case" id="nav">
+    <a href="index.html#work" class="nav__back">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>Back
     </a>
-    <nav class="nav__tabs" aria-label="Primary">
-      <span class="nav__pill" aria-hidden="true"></span>
-      <a href="index.html#home">Home</a>
-      <a href="index.html#work" class="is-active" aria-current="true">Projects</a>
-      <a href="index.html#about">About<span class="nav__long"> me</span></a>
-    </nav>
     <div class="nav__actions">
-    <a class="nav__resume" href="https://drive.google.com/file/d/1bgh8Nef4t42Xf_6Ved0tOeXRxqjm5tXZ/view?usp=sharing" target="_blank" rel="noopener">Resume<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+      <a class="nav__resume" href="mailto:rshreya.design@gmail.com">Contact</a>
+      <a class="nav__resume" href="https://drive.google.com/file/d/1bgh8Nef4t42Xf_6Ved0tOeXRxqjm5tXZ/view?usp=sharing" target="_blank" rel="noopener">Resume<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
     </div>
   </header>
 
   <!-- ═══════════════════════════ BANNER ═══════════════════════════ -->
   <section class="banner">
     <div class="banner__inner">
-      <p class="banner__eyebrow">FYERS · Prime Membership</p>
-      <h1 class="banner__title">Designing Prime Membership for FYERS</h1>
-      <p class="banner__sub">A yearly membership for active traders — brokerage-free orders, higher limits and premium analytics. Designed end to end, from the landing page to the benefits tracker.</p>
+      <h1 class="banner__title">Designing &nbsp;Membership Program for FYERS</h1>
+      <p class="banner__sub">FYERS Prime is an yearly membership program for users that provides brokerage-free orders, higher limits in all the features and premium analytics. Designed end to end, from the landing page to the benefits tracker.</p>
     </div>
-    <dl class="banner__facts">
-      <div><dt>Role</dt><dd>Product Designer — end to end</dd></div>
-      <div><dt>Platforms</dt><dd>Web, App, Trader</dd></div>
-      <div><dt>Year</dt><dd>2025</dd></div>
-      <div><dt>Status</dt><dd>Shipped</dd></div>
-    </dl>
 
-    <figure class="banner__frame">
-      <span class="banner__ph">Cover image goes here<br /><b>cover.jpg</b> — 16:9 works best</span>
+    <figure class="banner__frame banner__frame--img" style="--band-left:#111112; --band-right:#2332e2">
+      <img src="img/prime/cover.jpg?v=20261115r" alt="FYERS Prime promo: “Unlock FYERS Prime — a premium membership with trading advantages, exclusive access, and infinite benefits”, beside an open gift box with a glowing gold coin" width="1072" height="540" />
     </figure>
   </section>
 
@@ -61,10 +49,6 @@
   <div class="case container">
 
     <aside class="case__side">
-      <a class="back" href="index.html#work">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
-        Go back
-      </a>
       <nav class="toc" id="toc" aria-label="Sections">
         <!-- Hidden until filled in: remove `hidden` from the Impact and First version links and sections -->
         <a href="#impact" hidden>Impact</a>
@@ -92,15 +76,18 @@
       <section id="context" class="sec">
         <h2 class="sec__title">Context</h2>
 
-        <h3>What Prime is</h3>
-        <p>FYERS Prime is a paid membership for people who trade often. Members get brokerage-free orders against a yearly quota, a better MTF slab, higher limits across the platform, premium options analytics, priority support, partner subscriptions and an exclusive theme.</p>
+        <h3>What is FYERS?</h3>
+        <p class="sec__lede">An Indian stock broker with 1M+ users, built for people who take trading seriously. You can trade stocks, futures and options, commodities and currencies, or invest in mutual funds and IPOs, all in one place.</p>
 
-        <h3>Why FYERS wanted it</h3>
-        <p>A discount broker earns per order, so asking active traders to pay up front for cheaper trading later is a strange proposition on paper. It works for exactly one group: people trading often enough that the maths pays for itself — and those are the same people most likely to keep accounts with two or three brokers at once.</p>
-        <p>That framed the whole programme. Prime had to read as <i>consolidate here and you come out ahead</i>, never as a toll gate on features people already had. The business goals were equally blunt: keep existing customers, and give new ones a reason to subscribe early.</p>
+        <h3>So, what's Prime?</h3>
+        <p>Think of it as a membership for people who trade a lot. You pay once a year, and in return you get brokerage-free orders up to a yearly quota, a better MTF slab, higher limits across the platform, premium options analytics, priority support, partner subscriptions and an exclusive theme.</p>
 
-        <h3>My role</h3>
-        <p>I owned the membership experience end to end — the public landing page, the nudges placed across the product, the Prime pages inside the profile, the subscription journey, and the design of what sits behind the paywall for everyone who doesn't subscribe. I worked from the PRD with the product owners and made the calls on scope, hierarchy and gating.</p>
+        <h3>Why would a broker want this?</h3>
+        <p>Honestly, it sounds a little odd at first. A discount broker earns on every order, so asking traders to pay up front to trade cheaper later feels backwards. But it works for one group: people who trade often enough that the maths pays for itself. And here's the catch — those are exactly the people most likely to keep accounts with two or three brokers at once.</p>
+        <p>So that became the line I kept coming back to. Prime had to feel like <i>bring your trading here and you come out ahead</i>, never like a toll gate on features people already had. The business goals were just as simple: keep the customers we have, and give new ones a reason to subscribe early.</p>
+
+        <h3>Where I came in</h3>
+        <p>I owned the membership experience end to end: the public landing page, the small nudges across the product, the Prime pages inside your profile, the subscription journey, and what everyone who <i>doesn't</i> subscribe sees behind the paywall. I worked from the PRD with the product owners and made the calls on scope, priority and what sits behind the gate.</p>
       </section>
 
       <section id="iterations" class="sec">
@@ -184,7 +171,9 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261115f"></script>
-  <script src="case.js?v=20261115f"></script>
+  <script src="script.js?v=20261115r"></script>
+  <script src="case.js?v=20261115r"></script>
+  <!-- edit mode: only with ?edit on localhost (see edit.js) -->
+  <script>if (/[?&]edit\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { var e = document.createElement('script'); e.src = 'edit.js?v=' + Date.now(); document.body.appendChild(e); }</script>
 </body>
 </html>

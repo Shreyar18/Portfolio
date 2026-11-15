@@ -17,11 +17,6 @@
 /* ─── Banner — dark band, the inverse of the page ─── */
 :root { --banner-bg: #0c0d0f; --banner-text: #f7f8f8; --banner-muted: rgba(247, 248, 248, 0.66); }
 
-/* Nav links sit on the dark banner until the nav gets its white background */
-.case-page .nav:not(.is-scrolled) .nav__resume,
-.case-page .nav:not(.is-scrolled) .nav__logo { color: var(--banner-text); }
-.case-page .nav:not(.is-scrolled) .nav__tabs a:not(.is-pill) { color: var(--banner-muted); }
-.case-page .nav:not(.is-scrolled) .nav__tabs a:not(.is-pill):hover { color: var(--banner-text); }
 
 .banner {
   position: relative;
@@ -252,3 +247,119 @@
 /* Real screenshots inside the case body */
 .shot--has-img { padding: clamp(14px, 2vw, 26px); background-image: none; }
 .shot--has-img img { max-height: 620px; width: auto; max-width: 100%; border-radius: var(--r-md); box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.9); }
+
+
+/* ═════════════════ Case pages in the home page's column (her request) ═════════════════ */
+/* Banner, text and images share the home page's centred column; the back
+   button + section list sit in the empty left margin on wide screens. */
+/* Light editorial header (her reference): big serif title left-aligned in the
+   column, summary, project facts; then a cover band the full width of the screen */
+.framed .banner {
+  max-width: var(--max); margin: 0 auto;
+  padding: clamp(140px, 18vh, 200px) 0 0;
+  background: none; box-shadow: none; border-radius: 0;
+  color: var(--text);
+  overflow: visible;
+}
+.framed .banner::before { display: none; }
+.framed .banner__inner { max-width: none; margin: 0; text-align: left; }
+.framed .banner__title { font-size: clamp(34px, 4.4vw, 48px); line-height: 1.12; max-width: 22ch; }
+.framed .banner__sub { margin: 24px 0 0; max-width: 64ch; font-size: 18px; color: var(--muted); }
+.framed .banner__facts { justify-content: flex-start; max-width: none; margin: 36px 0 0; gap: 16px 0; }
+.framed .banner__facts div { padding: 0 28px; border-left: 1px solid var(--line-2); text-align: left; }
+.framed .banner__facts div:first-child { padding-left: 0; border-left: 0; }
+.framed .banner__facts dt { color: var(--muted); }
+.framed .banner__facts dd { color: var(--text); }
+.framed .banner__frame {
+  width: 100vw; max-width: none;
+  margin: 64px 0 0 calc(50% - 50vw);
+  aspect-ratio: auto; min-height: clamp(320px, 52vw, 640px);
+  border-radius: 0;
+  background: var(--surface-2);
+  box-shadow: none;
+}
+.framed .banner__ph { color: var(--muted); }
+.framed .banner__ph b { color: var(--text); }
+.framed .case {
+  display: block;
+  position: relative;
+  max-width: var(--max); margin: 0 auto;
+  padding: 100px 0;
+}
+.framed .case__body { max-width: none; }
+.framed .sec p, .framed .sec .list, .framed .sec h3 { max-width: 68ch; }
+
+@media (min-width: 1241px) {
+  .framed .case__side {
+    position: absolute; top: 100px; bottom: 100px;
+    right: calc(100% + 48px); width: 190px;
+  }
+}
+@media (max-width: 1240px) {
+  .framed .case__side {
+    position: sticky; top: 76px; z-index: 20;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 32px; padding: 10px 0 8px;
+    background: var(--bg);
+  }
+  .framed .case__side > * { position: static; }
+  .framed .back { margin: 0; flex: none; }
+  .framed .toc { flex-direction: row; gap: 4px; overflow-x: auto; scrollbar-width: none; min-width: 0; max-width: 100%; }
+  .framed .toc::-webkit-scrollbar { display: none; }
+  .framed .toc a { padding: 8px 13px; border-radius: 999px; white-space: nowrap; background: var(--fill); box-shadow: inset 0 0 0 1px var(--line); font-size: 13.5px; }
+  .framed .toc a::before { display: none; }
+  .framed .toc a.is-active { background: var(--brand); color: var(--on-brand); box-shadow: none; }
+}
+@media (max-width: 560px) {
+  .framed .banner { margin: 0 auto; padding-top: 120px; }
+  .framed .banner__facts div { padding: 0 18px; }
+  .framed .banner__facts div:first-child { padding-left: 0; }
+  .framed .case__side { flex-direction: column; align-items: stretch; gap: 8px; }
+  .framed .back { align-self: flex-start; }
+}
+
+/* Images fill the column width; tall phone screenshots are capped and centred */
+.framed .shot--has-img { padding: 0; aspect-ratio: auto; background: var(--surface-2); overflow: hidden; }
+.framed .shot--has-img img {
+  display: block; width: 100%; height: auto;
+  max-height: 720px; object-fit: contain;
+  border-radius: 0; box-shadow: none;
+}
+
+/* the full-width cover uses 100vw; clip the few px a desktop scrollbar adds */
+html:has(body.case-page), body.case-page { overflow-x: clip; }
+
+/* a short line under a sub-heading, a touch bigger and softer than body text */
+.sec .sec__lede { margin: -2px 0 12px; font-size: 18px; line-height: 1.5; color: var(--muted); }
+
+/* Cover with a real image: shown at its natural size in the middle, and the
+   band continues the image's own edge colours out to the screen edges */
+.framed .banner__frame--img {
+  min-height: 0;
+  padding: 0;
+  background: linear-gradient(90deg, var(--band-left, var(--surface-2)) 50%, var(--band-right, var(--surface-2)) 50%);
+}
+.framed .banner__frame--img img {
+  display: block; width: 100%; max-width: 1072px; height: auto;
+  margin: 0 auto;
+}
+
+/* Case study reading text (her spec): sub-headings 20px black; all body text
+   16px, regular, one neutral grey; bold/emphasis turns black as the highlight */
+.framed .sec h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+.framed .sec p,
+.framed .sec .sec__lede,
+.framed .sec .list li,
+.framed .sec .people li,
+.framed .sec .people span {
+  font-size: 16px; font-weight: 400; line-height: 1.7;
+  color: var(--muted);
+}
+.framed .sec .sec__lede { margin: 0 0 14px; }
+.framed .sec p b, .framed .sec p strong, .framed .sec p i, .framed .sec p em,
+.framed .sec li b, .framed .sec li strong, .framed .sec li i, .framed .sec li em,
+.framed .sec .people b { color: var(--text); font-weight: 500; }
+.framed .sec .list li::before { top: 11px; background: var(--muted); }
+
+/* section titles (Context, Iterations, …) 28px, her spec */
+.framed .sec__title { font-size: 28px; line-height: 1.2; margin-bottom: 22px; }

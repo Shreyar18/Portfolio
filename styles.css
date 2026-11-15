@@ -1257,6 +1257,19 @@ body.framed { background-color: var(--bg); }
 }
 .framed .nav .nav__tabs,
 .framed .nav.is-scrolled .nav__tabs { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Case-study nav: Back on the left, Contact + Resume on the right */
+.framed .nav--case { grid-template-columns: 1fr auto; }
+.nav__back {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 36px; padding: 0 6px;
+  font: 500 14px/1 var(--mono); letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--text);
+}
+.nav__back svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--ease); }
+.nav__back:hover svg { transform: translateX(-3px); }
+.nav--case .nav__actions { gap: 22px; }
+@media (max-width: 480px) { .nav--case { grid-template-columns: auto auto; } }
+
 /* Hero: words on the left, line illustration on the right */
 .framed .hero__inner {
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
@@ -1294,6 +1307,8 @@ body.framed { background-color: var(--bg); }
 }
 /* headline sized for the left column; the three lines are fixed in the markup */
 .framed .hero__title { font-size: 32px; }      /* her spec */
+/* section titles (Selected work, Side projects, Writing, Off the clock) match the hero: 32px */
+.framed .work__title, .framed .about__title { font-size: 32px; line-height: 1.15; }
 .framed .hero__sub, .framed .hero__connect, .framed .hero__hello { font-size: 18px; }
 /* no white fade over the hero, so the page dots run through it evenly */
 .framed .hero__shade { display: none; }
@@ -1306,9 +1321,9 @@ body.framed { background-color: var(--bg); }
 .framed .work,
 .framed .side,
 .framed .earlier,
-.framed .about { padding-top: 72px; padding-bottom: 0; }
-.framed .about { padding-bottom: 72px; }          /* space before the page lifts off the footer */
-/* Every gap between sections is 72px (her spec), including hero → Selected
+.framed .about { padding-top: 100px; padding-bottom: 0; }
+.framed .about { padding-bottom: 100px; }          /* space before the page lifts off the footer */
+/* Every gap between sections is 100px (her spec), including hero → Selected
    work, so the hero is as tall as its content rather than a full screen */
 .framed .hero { min-height: 0; padding-top: clamp(120px, 16vh, 168px); padding-bottom: 0; }
 

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Geist+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261115f" />
+  <link rel="stylesheet" href="styles.css?v=20261115r" />
 </head>
 <body class="framed">
 
@@ -60,7 +60,7 @@
       </div>
 
       <figure class="hero__right hero__photo fade" style="--d:.25s">
-        <img src="img/portrait.jpg?v=20261115f" alt="Shreya R, smiling, hair blowing in the wind against a blue sky" width="800" height="1000" />
+        <img src="img/portrait.jpg?v=20261115r" alt="Shreya R, smiling, hair blowing in the wind against a blue sky" width="800" height="1000" />
       </figure>
     </div>
   </section>
@@ -307,7 +307,6 @@
         <div>
           <h2 class="work__title">Side projects</h2>
         </div>
-        <p class="work__intro">Things I build on my own time, usually because I wanted them to exist and nobody had made them yet.</p>
       </div>
 
       <div class="side__grid side__grid--one">
@@ -346,7 +345,6 @@
         <div>
           <h2 class="work__title">Writing</h2>
         </div>
-        <p class="work__intro">Self-directed studies I wrote up along the way — the clearest look at how I pull a problem apart.</p>
       </div>
 
       <ul class="elist">
@@ -449,7 +447,7 @@
         <!-- The breeze is drawn by script.js ("Footer breeze") on this canvas:
              the picture bends in place using img/breeze-*.png. The plain image
              is the fallback if scripts don't run. -->
-        <img class="desk-still" src="img/footer-desk.png?v=20261115f" alt="Line drawing of me at my laptop, chin in hand, with a plant on one side and a cat asleep on a stack of books on the other" width="1380" height="720" />
+        <img class="desk-still" src="img/footer-desk.png?v=20261115r" alt="Line drawing of me at my laptop, chin in hand, with a plant on one side and a cat asleep on a stack of books on the other" width="1380" height="720" />
         <canvas class="desk" id="desk" width="1380" height="720" aria-hidden="true"></canvas>
       </figure>
       <div class="sketch__contact">
@@ -474,6 +472,8 @@
     </span>
   </div>
 
-  <script src="script.js?v=20261115f"></script>
+  <script src="script.js?v=20261115r"></script>
+  <!-- edit mode: only with ?edit on localhost (see edit.js) -->
+  <script>if (/[?&]edit\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { var e = document.createElement('script'); e.src = 'edit.js?v=' + Date.now(); document.body.appendChild(e); }</script>
 </body>
 </html>

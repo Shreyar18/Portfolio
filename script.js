@@ -171,7 +171,7 @@ if (clock) {
     if (!go) running = false;
   }
 
-  Promise.all([load('img/footer-desk.png?v=20261115f'), load('img/breeze-plant.png?v=20261115f'), load('img/breeze-hair.png?v=20261115f'), load('img/breeze-tail.png?v=20261115f')])
+  Promise.all([load('img/footer-desk.png?v=20261115r'), load('img/breeze-plant.png?v=20261115r'), load('img/breeze-hair.png?v=20261115r'), load('img/breeze-tail.png?v=20261115r')])
     .then(([art, plant, hair, tail]) => {
       imgs = { art, plant, hair, tail };
       report({ step: 'images loaded', art: art.naturalWidth });

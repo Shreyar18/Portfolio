@@ -46,7 +46,10 @@
     const line = window.scrollY + window.innerHeight * 0.3;
     let current = sections[0];
     for (const item of sections) {
-      if (item.el.offsetTop <= line) current = item;
+      // measure from the top of the page (offsetTop is relative to the
+      // positioned .case wrapper, which made the highlight run ahead)
+      const top = item.el.getBoundingClientRect().top + window.scrollY;
+      if (top <= line) current = item;
     }
     // at the very bottom, the last section wins
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {

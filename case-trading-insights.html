@@ -12,10 +12,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Geist+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261115f" />
-  <link rel="stylesheet" href="case.css?v=20261115f" />
+  <link rel="stylesheet" href="styles.css?v=20261115r" />
+  <link rel="stylesheet" href="case.css?v=20261115r" />
 </head>
-<body class="case-page">
+<body class="case-page framed">
 
   <!-- Reading progress -->
   <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -23,25 +23,19 @@
   <a class="skip" href="#overview">Skip to content</a>
 
   <!-- NAV -->
-  <header class="nav" id="nav">
-    <a href="index.html#home" class="nav__logo" aria-label="Shreya R — home">
-      <span class="nav__mark" aria-hidden="true">sr</span><span class="nav__dot" aria-hidden="true"></span>
+  <header class="nav nav--case" id="nav">
+    <a href="index.html#work" class="nav__back">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>Back
     </a>
-    <nav class="nav__tabs" aria-label="Primary">
-      <span class="nav__pill" aria-hidden="true"></span>
-      <a href="index.html#home">Home</a>
-      <a href="index.html#work" class="is-active" aria-current="true">Projects</a>
-      <a href="index.html#about">About<span class="nav__long"> me</span></a>
-    </nav>
     <div class="nav__actions">
-    <a class="nav__resume" href="https://drive.google.com/file/d/1bgh8Nef4t42Xf_6Ved0tOeXRxqjm5tXZ/view?usp=sharing" target="_blank" rel="noopener">Resume<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+      <a class="nav__resume" href="mailto:rshreya.design@gmail.com">Contact</a>
+      <a class="nav__resume" href="https://drive.google.com/file/d/1bgh8Nef4t42Xf_6Ved0tOeXRxqjm5tXZ/view?usp=sharing" target="_blank" rel="noopener">Resume<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
     </div>
   </header>
 
   <!-- ═══════════════════════════ BANNER ═══════════════════════════ -->
   <section class="banner">
     <div class="banner__inner">
-      <p class="banner__eyebrow">FYERS · Trading Insights</p>
       <h1 class="banner__title">A journal shows what worked. Insights show what didn't.</h1>
       <p class="banner__sub">Turning a month of orders into plain-language patterns — including the habits quietly costing traders money.</p>
     </div>
@@ -54,10 +48,6 @@
   <div class="case container">
 
     <aside class="case__side">
-      <a class="back" href="index.html#work">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
-        Go back
-      </a>
       <nav class="toc" id="toc" aria-label="Sections">
         <a href="#overview" class="is-active">Overview</a>
         <a href="#goals">Goals</a>
@@ -179,7 +169,9 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261115f"></script>
-  <script src="case.js?v=20261115f"></script>
+  <script src="script.js?v=20261115r"></script>
+  <script src="case.js?v=20261115r"></script>
+  <!-- edit mode: only with ?edit on localhost (see edit.js) -->
+  <script>if (/[?&]edit\b/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { var e = document.createElement('script'); e.src = 'edit.js?v=' + Date.now(); document.body.appendChild(e); }</script>
 </body>
 </html>

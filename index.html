@@ -4,25 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shreya R — Product Designer</title>
-  <meta name="description" content="Shreya R — product designer with 4.5+ years across fintech, gaming and B2C. Memberships, onboarding and trading insights at FYERS." />
+  <meta name="description" content="Shreya R — product designer with 5+ years across fintech, gaming and B2C. Memberships, onboarding and trading insights at FYERS." />
   <meta name="theme-color" content="#ffffff" />
   <script>
     document.documentElement.classList.add('js');
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Geist+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261115f" />
 </head>
-<body>
+<body class="framed">
 
   <a class="skip" href="#work">Skip to projects</a>
 
   <!-- NAV -->
   <header class="nav" id="nav">
     <a href="#home" class="nav__logo" aria-label="Shreya R — home">
-      <span class="nav__avatar" aria-hidden="true">SR</span>
-      <span class="nav__name">Shreya R</span>
+      <span class="nav__mark" aria-hidden="true">sr</span><span class="nav__dot" aria-hidden="true"></span>
     </a>
     <nav class="nav__tabs" aria-label="Primary">
       <span class="nav__pill" aria-hidden="true"></span>
@@ -31,112 +30,38 @@
       <a href="#about">About<span class="nav__long"> me</span></a>
     </nav>
     <div class="nav__actions">
-    <a class="nav__resume" href="https://drive.google.com/file/d/1bgh8Nef4t42Xf_6Ved0tOeXRxqjm5tXZ/view?usp=sharing" target="_blank" rel="noopener">
-      Resume
-    </a>
+    <a class="nav__resume" href="https://drive.google.com/file/d/1bgh8Nef4t42Xf_6Ved0tOeXRxqjm5tXZ/view?usp=sharing" target="_blank" rel="noopener">Resume<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
     </div>
   </header>
 
   <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+  <main class="sheet">
   <section class="hero" id="home">
-    <canvas class="hero__dots" id="dots" aria-hidden="true"></canvas>
     <div class="hero__shade" aria-hidden="true"></div>
 
     <div class="hero__inner">
       <div class="hero__left">
+        <p class="hero__hello fade" style="--d:.05s">Hey there <span class="wave" aria-hidden="true">👋</span></p>
         <h1 class="hero__title">
-          <span class="line"><span style="--d:.1s">I design products</span></span>
-          <span class="line"><span style="--d:.2s">people trust with</span></span>
-          <span class="line"><span style="--d:.3s">their <em>money</em>.</span></span>
+          <span class="line"><span style="--d:.1s">Designer who likes</span></span>
+          <span class="line"><span style="--d:.2s">to build, and thinks</span></span>
+          <span class="line"><span style="--d:.3s">in <em>systems</em>.</span></span>
         </h1>
 
         <p class="hero__sub fade" style="--d:.45s">
-          4.5+ years designing for fintech, gaming and B2C — products used by <b>1M+ people</b>.
+          I'm Shreya, a product designer with 5+ years of experience, currently at FYERS. I've also worked in gaming and B2C, on products used by <b>1M+ users</b>.
         </p>
 
-        <div class="hero__actions fade" style="--d:.55s">
-          <a href="#work" class="btn btn--primary" data-magnetic>
-            View projects
-            <span class="btn__arrow" aria-hidden="true">
-              <svg viewBox="0 0 16 16"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>
-              <svg viewBox="0 0 16 16"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>
-            </span>
-          </a>
-          <button type="button" class="btn btn--ghost copy" data-copy="rshreya.design@gmail.com" aria-label="Copy email address">
-            <span class="copy__swap">
-              <span class="copy__label">rshreya.design@gmail.com</span>
-              <span class="copy__done">Copied</span>
-            </span>
-            <svg class="copy__icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>
-          </button>
-        </div>
-
+        <p class="hero__connect fade" style="--d:.55s">
+          If you'd like to connect, I'm on
+          <a href="https://www.linkedin.com/in/r-shreya" target="_blank" rel="noopener">LinkedIn&nbsp;↗</a>
+          or <a href="mailto:rshreya.design@gmail.com">Email&nbsp;↗</a>
+        </p>
       </div>
 
-      <div class="hero__right fade" style="--d:.35s">
-        <div class="badge" id="badge" tabindex="0" role="img" aria-label="ID card — Shreya R, Product Designer 2 at FYERS Securities">
-          <span class="badge__strap" aria-hidden="true"></span>
-          <span class="badge__clip" aria-hidden="true"></span>
-
-          <div class="badge__card">
-            <!-- Front -->
-            <div class="badge__face badge__face--front">
-              <div class="badge__brand">
-                <span class="badge__logo" aria-hidden="true">F</span>
-                <span class="mock-label">FYERS Securities</span>
-              </div>
-              <div class="badge__photo">
-                <img src="img/avatar.png" alt="" loading="lazy" />
-              </div>
-              <div class="badge__id">
-                <strong>Shreya R</strong>
-                <span class="mock-label">Bengaluru, IN</span>
-              </div>
-              <span class="badge__hint">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 0 1 10 0M13 8a5 5 0 0 1-10 0"/><path d="M11.5 3.5 13 8l-1.5.5M4.5 12.5 3 8l1.5-.5"/></svg>
-                Hover to flip
-              </span>
-            </div>
-
-            <!-- Back -->
-            <div class="badge__face badge__face--back">
-              <div class="badge__brand">
-                <span class="mock-label">Designation</span>
-              </div>
-              <strong class="badge__role">Product Designer 2</strong>
-              <ul class="badge__meta">
-                <li><span>Company</span><b>FYERS Securities</b></li>
-              </ul>
-              <span class="badge__barcode" aria-hidden="true"></span>
-              <span class="badge__sign">Shreya R</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero__bottom fade" style="--d:.8s">
-      <ol class="rail" aria-label="Work history">
-        <li>
-          <span class="rail__dot" aria-hidden="true"></span>
-          <span class="rail__year">2021 — 2022</span>
-          <span class="rail__co">AthrV-Ed</span>
-          <span class="rail__role">UI/UX Intern</span>
-        </li>
-        <li>
-          <span class="rail__dot" aria-hidden="true"></span>
-          <span class="rail__year">2022 — 2023</span>
-          <span class="rail__co">Khelgully Gaming</span>
-          <span class="rail__role">Product Designer</span>
-        </li>
-        <li class="is-now">
-          <span class="rail__dot" aria-hidden="true"></span>
-          <span class="rail__year">2023 — Now<i class="rail__badge">Current</i></span>
-          <span class="rail__co">FYERS Securities</span>
-          <span class="rail__role">Product Designer 2</span>
-        </li>
-      </ol>
-      <span class="hero__clock">Bengaluru <time id="clock">--:--</time> IST</span>
+      <figure class="hero__right hero__photo fade" style="--d:.25s">
+        <img src="img/portrait.jpg?v=20261115f" alt="Shreya R, smiling, hair blowing in the wind against a blue sky" width="800" height="1000" />
+      </figure>
     </div>
   </section>
 
@@ -461,7 +386,7 @@
 
       <div class="about__side reveal-up">
         <figure class="about__photo">
-          <img src="img/avatar.png" alt="Shreya R" loading="lazy" />
+          <img src="img/about.jpg" alt="Shreya R, outdoors on a windy day" loading="lazy" />
         </figure>
         <ul class="about__meta">
           <li><span>Now</span><b>Product Designer 2, FYERS</b></li>
@@ -515,17 +440,29 @@
       </div>
     </div>
   </section>
+  </main>
 
-  <footer class="foot">
-    <div class="container foot__inner">
-      <span>© 2026 Shreya R</span>
-      <nav class="foot__links" aria-label="Elsewhere">
-        <a href="mailto:rshreya.design@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/r-shreya" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="https://medium.com/@shreyar18" target="_blank" rel="noopener">Medium ↗</a>
-        <a href="https://twitter.com/__shreyar__" target="_blank" rel="noopener">Twitter ↗</a>
-        <a href="https://www.instagram.com/siireya.design/" target="_blank" rel="noopener">Instagram ↗</a>
-      </nav>
+  <!-- ═══════════════════════ FOOTER: dark, revealed under the page ═══════════════════════ -->
+  <footer class="sketch" id="sketch">
+    <div class="sketch__inner">
+      <figure class="sketch__art">
+        <!-- The breeze is drawn by script.js ("Footer breeze") on this canvas:
+             the picture bends in place using img/breeze-*.png. The plain image
+             is the fallback if scripts don't run. -->
+        <img class="desk-still" src="img/footer-desk.png?v=20261115f" alt="Line drawing of me at my laptop, chin in hand, with a plant on one side and a cat asleep on a stack of books on the other" width="1380" height="720" />
+        <canvas class="desk" id="desk" width="1380" height="720" aria-hidden="true"></canvas>
+      </figure>
+      <div class="sketch__contact">
+        <p class="sketch__label">Get in touch</p>
+        <ul class="sketch__links">
+          <li><a href="mailto:rshreya.design@gmail.com">Email ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/r-shreya" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href="https://medium.com/@shreyar18" target="_blank" rel="noopener">Medium ↗</a></li>
+          <li><a href="https://twitter.com/__shreyar__" target="_blank" rel="noopener">Twitter ↗</a></li>
+          <li><a href="https://www.instagram.com/siireya.design/" target="_blank" rel="noopener">Instagram ↗</a></li>
+        </ul>
+        <p class="sketch__meta">© 2026 Shreya R</p>
+      </div>
     </div>
   </footer>
 
@@ -537,6 +474,6 @@
     </span>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261115f"></script>
 </body>
 </html>

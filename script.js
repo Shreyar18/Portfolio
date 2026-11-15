@@ -1,6 +1,14 @@
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 
+// ── Nav background once the page scrolls ──────────────────────
+const navEl = document.getElementById('nav');
+if (navEl) {
+  const syncNav = () => navEl.classList.toggle('is-scrolled', window.scrollY > 8);
+  syncNav();
+  window.addEventListener('scroll', syncNav, { passive: true });
+}
+
 // ── Hero intro ────────────────────────────────────────────────
 const hero = document.querySelector('.hero');
 const heroReady = () => hero?.classList.add('is-ready');
@@ -37,193 +45,148 @@ if (clock) {
   setInterval(tickClock, 15000);
 }
 
-// ── Interactive dot grid ──────────────────────────────────────
-// Dots are pushed away from the cursor on a spring, brighten and grow near it,
-// and a click sends a ripple through the grid.
+// ── Footer breeze ─────────────────────────────────────────────
+// A gust crosses the footer drawing from left to right every 7s: the plant
+// leans from the pot, the long lock of hair bows out, the cat's tail flicks.
+// Each frame the picture is redrawn on a canvas and only the pixels inside
+// those three areas are shifted sideways, by amounts read from three grey
+// "maps" (img/breeze-*.png: mid-grey = still, brighter red = moves more).
+// Works the same in every browser; paused when off screen or for
+// reduced-motion visitors.
 (() => {
-  const canvas = document.getElementById('dots');
-  if (!canvas || !hero) return;
-  const ctx = canvas.getContext('2d');
+  const canvas = document.getElementById('desk');
+  if (!canvas) return;
+  const fig = canvas.closest('.sketch__art');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const SRC_W = 1380, SRC_H = 720, CYCLE = 7000;
+  // ?debug in the address shows what's happening, for browser-specific issues
+  const DEBUG = /[?&]debug\b/.test(location.search);
+  const log = [];
+  const report = o => {
+    if (!DEBUG) return;
+    log.push(JSON.stringify(o));
+    let box = document.getElementById('deskDebug');
+    if (!box) {
+      box = document.createElement('pre'); box.id = 'deskDebug';
+      box.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99999;max-width:90vw;white-space:pre-wrap;font:12px/1.4 monospace;background:#fff;color:#000;padding:8px;border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.4)';
+      document.body.appendChild(box);
+    }
+    box.textContent = log.join('\n');
+  };
+  report({ step: 'start', ua: navigator.userAgent.replace(/.*(Version\/[\d.]+).*/, '$1'), dpr: devicePixelRatio, reduceMotion: reduceMotion.matches });
+  window.addEventListener('error', e => report({ error: e.message, line: e.lineno }));
 
-  const GAP = 24;       // distance between dots
-  const RADIUS = 180;   // cursor influence radius
-  const PUSH = 28;      // max displacement near the cursor
-  const DOT = 1.15;     // resting dot radius
-  const RIPPLE_LIFE = 1600;
-  const RIPPLE_SPEED = 0.7; // px per ms
-  const TAU = Math.PI * 2;
-
-  let dots = [];
-  let W = 0, H = 0;
-  let dotColor = 'rgba(10,10,10,0.17)';
-  let dotRGB = '10, 10, 10';
-  function readTheme() {
-    const s = getComputedStyle(document.documentElement);
-    dotColor = (s.getPropertyValue('--dot') || dotColor).trim();
-    dotRGB = (s.getPropertyValue('--dot-rgb') || dotRGB).trim();
+  // How far (in picture pixels, + = to the right) each part moves over one
+  // 7-second gust: [time 0–1, amount] pairs, eased in between
+  const CURVES = {
+    plant: [[0, 0], [0.12, 34], [0.2, 18], [0.28, 28], [0.4, -6], [0.52, 4], [0.62, 0], [1, 0]],
+    hair:  [[0, 0], [0.08, 0], [0.2, 26], [0.28, 14], [0.36, 21], [0.48, -4], [0.58, 0], [1, 0]],
+    tail:  [[0, 0], [0.14, 0], [0.22, -30], [0.3, 20], [0.38, -22], [0.46, 9], [0.54, 0], [0.8, 0], [0.85, -14], [0.9, 0], [1, 0]],
+  };
+  const ease = t => t * t * (3 - 2 * t);
+  function at(curve, t) {
+    for (let i = 1; i < curve.length; i++) {
+      const [t1, v1] = curve[i];
+      if (t <= t1) {
+        const [t0, v0] = curve[i - 1];
+        return v0 + (v1 - v0) * ease((t - t0) / (t1 - t0 || 1));
+      }
+    }
+    return 0;
   }
-  readTheme();
-  let running = false;
-  let inView = true;
-  const mouse = { x: 0, y: 0, tx: 0, ty: 0, power: 0, target: 0 };
-  const ripples = [];
 
-  function resize() {
+  const load = src => new Promise((ok, fail) => {
+    const im = new Image();
+    im.onload = () => ok(im); im.onerror = fail; im.src = src;
+  });
+
+  let W = 0, H = 0, src = null, out = null, idx = null, wP = null, wH = null, wT = null;
+  let imgs = null, running = false, visible = false;
+
+  // Read a map into a weight per canvas pixel (-1…1, 0 = still)
+  function weights(map) {
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d'); g.drawImage(map, 0, 0, W, H);
+    const d = g.getImageData(0, 0, W, H).data, w = new Float32Array(W * H);
+    for (let i = 0; i < W * H; i++) { const v = (d[i * 4] - 128) / 127; w[i] = Math.abs(v) < 0.01 ? 0 : v; }
+    return w;
+  }
+
+  function setup() {
+    // wait until the footer has real width (Safari can report 0 early on)
+    if (canvas.getBoundingClientRect().width < 40) { report({ step: 'waiting for width', w: canvas.getBoundingClientRect().width }); return false; }
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = canvas.clientWidth;
-    H = canvas.clientHeight;
-    canvas.width = Math.round(W * dpr);
-    canvas.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const cols = Math.floor(W / GAP) + 2;
-    const rows = Math.floor(H / GAP) + 2;
-    const offX = (W - (cols - 1) * GAP) / 2;
-    const offY = (H - (rows - 1) * GAP) / 2;
-    dots = [];
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const x = offX + c * GAP, y = offY + r * GAP;
-        dots.push({ ox: x, oy: y, x, y, vx: 0, vy: 0, glow: 0 });
-      }
-    }
-    draw();
+    W = Math.round(canvas.getBoundingClientRect().width * dpr);
+    H = Math.round(W * SRC_H / SRC_W);
+    canvas.width = W; canvas.height = H;
+    ctx.fillStyle = getComputedStyle(canvas.closest('.sketch') || document.body).backgroundColor || '#121214';
+    ctx.fillRect(0, 0, W, H);                 // opaque, so it covers the still picture
+    ctx.drawImage(imgs.art, 0, 0, W, H);
+    src = ctx.getImageData(0, 0, W, H);
+    out = ctx.createImageData(W, H);
+    out.data.set(src.data);
+    wP = weights(imgs.plant); wH = weights(imgs.hair); wT = weights(imgs.tail);
+    const list = [];
+    for (let i = 0; i < W * H; i++) if (wP[i] || wH[i] || wT[i]) list.push(i);
+    idx = Uint32Array.from(list);
+    draw(performance.now());
+    // Safety net: some browsers (privacy settings, extensions) block or blank
+    // canvas read-back. Only show the animated layer if it really holds the
+    // drawing; otherwise leave the plain picture visible.
+    let bright = 0;
+    const d = src.data;
+    for (let k = 0; k < d.length; k += 16) if (d[k] > 180 && d[k + 1] > 180) bright++;
+    report({ step: 'drawn', W, H, bright });
+    if (bright < 500) { report({ step: 'fallback: canvas blank, showing still picture' }); return true; }
+    fig.classList.add('is-live');
+    return true;
   }
 
-  function step(now) {
-    mouse.power += (mouse.target - mouse.power) * 0.08;
-    mouse.x += (mouse.tx - mouse.x) * 0.22;
-    mouse.y += (mouse.ty - mouse.y) * 0.22;
-
-    for (let k = ripples.length - 1; k >= 0; k--) {
-      if (now - ripples[k].t > RIPPLE_LIFE) ripples.splice(k, 1);
+  function draw(now) {
+    const t = (now % CYCLE) / CYCLE, k = W / SRC_W;
+    const p = at(CURVES.plant, t) * k, h = at(CURVES.hair, t) * k, tl = at(CURVES.tail, t) * k;
+    const s = src.data, o = out.data;
+    for (let n = 0; n < idx.length; n++) {
+      const i = idx[n], y = (i / W) | 0, x = i - y * W;
+      const shift = wP[i] * p + wH[i] * h + wT[i] * tl;      // move right by `shift`
+      let sx = x - shift;
+      if (sx < 0) sx = 0; else if (sx > W - 1.001) sx = W - 1.001;
+      const x0 = sx | 0, f = sx - x0, a = (y * W + x0) * 4, b = a + 4, j = i * 4;
+      o[j]     = s[a]     + (s[b]     - s[a])     * f;
+      o[j + 1] = s[a + 1] + (s[b + 1] - s[a + 1]) * f;
+      o[j + 2] = s[a + 2] + (s[b + 2] - s[a + 2]) * f;
+      o[j + 3] = s[a + 3] + (s[b + 3] - s[a + 3]) * f;
     }
-
-    const hasMouse = mouse.power > 0.003;
-    let moving = hasMouse || ripples.length > 0;
-    const r2 = RADIUS * RADIUS;
-
-    for (const d of dots) {
-      let tx = d.ox, ty = d.oy, glow = 0;
-
-      if (hasMouse) {
-        const dx = d.ox - mouse.x, dy = d.oy - mouse.y;
-        const dist2 = dx * dx + dy * dy;
-        if (dist2 < r2) {
-          const dist = Math.sqrt(dist2) || 1;
-          const f = 1 - dist / RADIUS;
-          const e = f * f * (3 - 2 * f) * mouse.power; // smoothstep falloff
-          tx += (dx / dist) * PUSH * e;
-          ty += (dy / dist) * PUSH * e;
-          glow = e;
-        }
-      }
-
-      for (const rp of ripples) {
-        const age = now - rp.t;
-        const dx = d.ox - rp.x, dy = d.oy - rp.y;
-        const dist = Math.sqrt(dx * dx + dy * dy) || 1;
-        const band = 1 - Math.abs(dist - age * RIPPLE_SPEED) / 70;
-        if (band > 0) {
-          const amp = band * band * (1 - age / RIPPLE_LIFE);
-          tx += (dx / dist) * 16 * amp;
-          ty += (dy / dist) * 16 * amp;
-          glow = Math.max(glow, amp * 0.9);
-        }
-      }
-
-      // Spring toward target
-      d.vx = (d.vx + (tx - d.x) * 0.14) * 0.76;
-      d.vy = (d.vy + (ty - d.y) * 0.14) * 0.76;
-      d.x += d.vx;
-      d.y += d.vy;
-      d.glow += (glow - d.glow) * 0.2;
-
-      if (!moving && (Math.abs(d.vx) + Math.abs(d.vy) > 0.02 || d.glow > 0.01)) moving = true;
-    }
-    return moving;
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-
-    // Resting dots in one batch
-    ctx.fillStyle = dotColor;
-    ctx.beginPath();
-    for (const d of dots) {
-      if (d.glow < 0.03) {
-        ctx.moveTo(d.x + DOT, d.y);
-        ctx.arc(d.x, d.y, DOT, 0, TAU);
-      }
-    }
-    ctx.fill();
-
-    // Active dots: stronger and larger the closer the cursor gets
-    for (const d of dots) {
-      if (d.glow >= 0.03) {
-        const g = Math.min(d.glow, 1);
-        ctx.fillStyle = `rgba(${dotRGB},${(0.16 + g * 0.84).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, DOT + g * 1.7, 0, TAU);
-        ctx.fill();
-      }
-    }
+    ctx.putImageData(out, 0, 0);
   }
 
   function frame(now) {
-    const moving = step(now);
-    draw();
-    if (moving && inView) requestAnimationFrame(frame);
-    else running = false;
-  }
-
-  function kick() {
-    if (running || !inView || reduceMotion.matches) return;
-    running = true;
+    if (!running) return;
+    draw(now);
     requestAnimationFrame(frame);
   }
-
-  function local(e) {
-    const rect = canvas.getBoundingClientRect();
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  function sync() {
+    const go = visible && !reduceMotion.matches && !!src;
+    if (go && !running) { running = true; requestAnimationFrame(frame); }
+    if (!go) running = false;
   }
 
-  hero.addEventListener('pointermove', e => {
-    const p = local(e);
-    mouse.tx = p.x;
-    mouse.ty = p.y;
-    if (mouse.power < 0.05) { mouse.x = p.x; mouse.y = p.y; }
-    mouse.target = 1;
-    kick();
-  });
-  const release = () => { mouse.target = 0; kick(); };
-  hero.addEventListener('pointerleave', release);
-  hero.addEventListener('pointercancel', release);
-  hero.addEventListener('pointerdown', e => {
-    const p = local(e);
-    ripples.push({ x: p.x, y: p.y, t: performance.now() });
-    kick();
-  });
-
-  new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    if (inView) kick();
-  }).observe(hero);
-
-  let resizeQueued = false;
-  new ResizeObserver(() => {
-    if (resizeQueued) return;
-    resizeQueued = true;
-    requestAnimationFrame(() => { resizeQueued = false; resize(); });
-  }).observe(canvas);
-
-  resize();
-
-  // A gentle intro ripple so the grid feels alive before anyone hovers
-  setTimeout(() => {
-    ripples.push({ x: W * 0.62, y: H * 0.45, t: performance.now() });
-    kick();
-  }, 700);
+  Promise.all([load('img/footer-desk.png?v=20261115f'), load('img/breeze-plant.png?v=20261115f'), load('img/breeze-hair.png?v=20261115f'), load('img/breeze-tail.png?v=20261115f')])
+    .then(([art, plant, hair, tail]) => {
+      imgs = { art, plant, hair, tail };
+      report({ step: 'images loaded', art: art.naturalWidth });
+      let lastW = 0;
+      const refit = () => {
+        const w = canvas.getBoundingClientRect().width;
+        if (Math.abs(w - lastW) < 2) return;
+        if (setup()) { lastW = w; sync(); }
+      };
+      refit();
+      new ResizeObserver(refit).observe(fig);
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(canvas);
+      reduceMotion.addEventListener?.('change', sync);
+    })
+    .catch(err => report({ step: 'failed, still picture stays', err: String(err && (err.message || err.type || err)) }));
 })();
 
 // ── Magnetic buttons ──────────────────────────────────────────

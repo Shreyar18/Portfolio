@@ -17,6 +17,12 @@
 /* ─── Banner — dark band, the inverse of the page ─── */
 :root { --banner-bg: #0c0d0f; --banner-text: #f7f8f8; --banner-muted: rgba(247, 248, 248, 0.66); }
 
+/* Nav links sit on the dark banner until the nav gets its white background */
+.case-page .nav:not(.is-scrolled) .nav__resume,
+.case-page .nav:not(.is-scrolled) .nav__logo { color: var(--banner-text); }
+.case-page .nav:not(.is-scrolled) .nav__tabs a:not(.is-pill) { color: var(--banner-muted); }
+.case-page .nav:not(.is-scrolled) .nav__tabs a:not(.is-pill):hover { color: var(--banner-text); }
+
 .banner {
   position: relative;
   margin: 0 var(--gutter);

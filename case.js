@@ -63,3 +63,34 @@
   }, { passive: true });
   pick();
 })();
+
+// ── Image viewer ──────────────────────────────────────────────
+// Click any case-study image to open it full size; close with the ×
+// button, Esc, or a click on the dark background.
+(() => {
+  const imgs = [...document.querySelectorAll('.shot--has-img img')];
+  if (!imgs.length) return;
+  const box = document.createElement('dialog');
+  box.className = 'viewer';
+  box.innerHTML = '<button class="viewer__close" type="button" aria-label="Close image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><img class="viewer__img" alt="" />';
+  document.body.appendChild(box);
+  const big = box.querySelector('.viewer__img');
+  const close = () => { box.close(); };
+  box.querySelector('.viewer__close').addEventListener('click', close);
+  box.addEventListener('click', e => { if (e.target === box) close(); });
+  box.addEventListener('close', () => document.documentElement.classList.remove('viewer-open'));
+  imgs.forEach(img => {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', 'Open image: ' + (img.alt || 'full size'));
+    const open = () => {
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      document.documentElement.classList.add('viewer-open');
+      box.showModal();
+      box.scrollTop = 0;
+    };
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+})();

@@ -1,0 +1,29 @@
+# Netlify builds the Next.js site and publishes the static export in out/.
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# Old addresses from the previous static site keep working.
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/case-fyers-prime.html"
+  to = "/work/fyers-prime/"
+  status = 301
+
+[[redirects]]
+  from = "/case-onboarding.html"
+  to = "/#work"
+  status = 301
+
+[[redirects]]
+  from = "/case-trading-insights.html"
+  to = "/#work"
+  status = 301

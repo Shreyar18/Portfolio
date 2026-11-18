@@ -1,0 +1,11 @@
+.list { list-style: none; border-top: 1px solid var(--line); }
+.job { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px 32px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.company { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+.roles { list-style: none; display: grid; gap: 10px; }
+.role { display: flex; justify-content: space-between; gap: 16px; font-size: 16px; }
+.roleTitle { color: var(--body); }
+.when { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .job { grid-template-columns: 1fr; }
+  .role { flex-direction: column; gap: 2px; }
+}

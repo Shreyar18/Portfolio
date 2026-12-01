@@ -71,7 +71,7 @@ export const about = {
   title: "About me",
   paragraphs: [
     "I'm a bit of an adventurer. Most weekends I'm out on a trek, halfway up a climb, insisting the next ridge is the last one. It never is.",
-    "In my free time I read comics, draw my own illustrations, and play table tennis and badminton. At home, there's Mimi, my cat.",
+    "In my free time I read comics, draw my own illustrations, and play table tennis and badminton.",
   ],
   facts: [
     { label: "Studied", value: "B.E. Electrical & Electronics, NMAMIT" },

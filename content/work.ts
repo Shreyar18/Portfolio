@@ -4,8 +4,7 @@ import type { WorkCard } from "@/lib/types";
 export const work: WorkCard[] = [
   {
     slug: "fyers-prime",
-    title: "Prime Membership for FYERS",
-    lead: true,
+    title: "Prime: A Membership Program for FYERS",
     media: {
       kind: "image",
       background: "linear-gradient(90deg, #111112 50%, #2332e2 50%)",

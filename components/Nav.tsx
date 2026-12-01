@@ -8,7 +8,7 @@ export default function Nav() {
     <header className={s.wrap}>
       <div className={s.pill}>
         <Link href="/" className={s.logo} aria-label={`${profile.name}, home`}>
-          sr<span className={s.dot} aria-hidden="true" />
+          SHREYA
         </Link>
         <nav aria-label="Primary" className={s.links}>
           {nav.map((l) => (

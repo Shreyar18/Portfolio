@@ -1,5 +1,5 @@
 /* Design tokens. Colours are Shreya's to choose: the page stays pure white,
-   purple is only the logo dot. Component styles live next to each component. */
+   no accent colour yet. Component styles live next to each component. */
 :root {
   --bg: #ffffff;
   --surface: #ffffff;
@@ -16,6 +16,7 @@
 
   --font: var(--font-hanken), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --display: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --hand: var(--font-caveat), "Segoe Script", cursive;
   --mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);

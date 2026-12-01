@@ -14,7 +14,7 @@ function BlockView({ block: b }: { block: Block }) {
     case "p":
       return <p className={b.lead ? s.lead : s.p}><RichText text={b.text} /></p>;
     case "h3":
-      return <h3 className={s.h3}>{b.text}</h3>;
+      return <h3 id={b.id} className={`${s.h3} ${b.id ? s.anchor : ""}`}>{b.text}</h3>;
     case "list":
       return (
         <ul className={s.list}>
@@ -23,19 +23,22 @@ function BlockView({ block: b }: { block: Block }) {
       );
     case "figure":
       return (
-        <figure className={`${s.figure} ${b.size === "small" ? s.small : ""}`}>
-          {b.images.map((img) => (
-            <Image
-              key={img.src}
-              src={img.src}
-              alt={img.alt}
-              width={img.width}
-              height={img.height}
-              data-zoom
-              sizes={b.size === "small" ? "(max-width: 760px) 90vw, 480px" : "(max-width: 760px) 100vw, 800px"}
-              style={img.maxWidth ? { maxWidth: `min(100%, ${img.maxWidth}px)` } : undefined}
-            />
-          ))}
+        <figure className={s.figureWrap}>
+          <div className={`${s.figure} ${b.size === "small" ? s.small : ""}`}>
+            {b.images.map((img) => (
+              <Image
+                key={img.src}
+                src={img.src}
+                alt={img.alt}
+                width={img.width}
+                height={img.height}
+                data-zoom
+                sizes={b.size === "small" ? "(max-width: 760px) 90vw, 480px" : "(max-width: 760px) 100vw, 800px"}
+                style={img.maxWidth ? { maxWidth: `min(100%, ${img.maxWidth}px)` } : undefined}
+              />
+            ))}
+          </div>
+          {b.caption && <figcaption className={s.caption}>{b.caption}</figcaption>}
         </figure>
       );
     case "roleTeam":
@@ -68,11 +71,45 @@ function BlockView({ block: b }: { block: Block }) {
           ))}
         </ol>
       );
+    case "illustrated":
+      return (
+        <ul className={s.illustrated}>
+          {b.items.map((d) => (
+            <li key={d.title} className={s.dec}>
+              <DecisionArt art={d.art} />
+              <div className={s.illBody}>
+                <h3 className={s.illTitle}>{d.title}</h3>
+                <p><RichText text={d.text} /></p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      );
+    case "cards":
+      return (
+        <ol className={s.cards}>
+          {b.items.map((c, i) => (
+            <li key={c.title} className={s.cardItem}>
+              <span className={s.cardNum} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className={s.cardTitle}>{c.title}</h3>
+              <p className={s.p}><RichText text={c.text} /></p>
+            </li>
+          ))}
+        </ol>
+      );
+    case "placeholder":
+      if (process.env.NODE_ENV === "production") return null;
+      return (
+        <figure className={s.figureWrap}>
+          <div className={s.placeholder}>To come: {b.label}</div>
+          {b.caption && <figcaption className={s.caption}>{b.caption}</figcaption>}
+        </figure>
+      );
     case "steps":
       return (
         <ol className={s.steps}>
           {b.items.map((step, i) => (
-            <li key={step.title} className={s.step}>
+            <li key={step.title} id={step.id} className={`${s.step} ${s.anchor}`}>
               <span className={s.stepNum} aria-hidden="true">{i + 1}</span>
               <div className={s.stepBody}>
                 <h3 className={s.stepTitle}>{step.title}</h3>

@@ -1,11 +1,11 @@
 import { profile } from "@/content/site";
-import Breeze from "./Breeze";
+import { ArrowUpRight } from "./Icons";
 import s from "./Footer.module.css";
 
+// Footer: the email address is the one big action; the other profiles sit in a quiet row.
 export default function Footer() {
   const { email, links } = profile;
-  const items = [
-    { label: "Email", href: `mailto:${email}` },
+  const elsewhere = [
     { label: "LinkedIn", href: links.linkedin },
     { label: "Medium", href: links.medium },
     { label: "Twitter", href: links.twitter },
@@ -14,13 +14,17 @@ export default function Footer() {
   return (
     <footer className={s.footer}>
       <div className={s.inner}>
-        <Breeze />
-        <div className={s.contact}>
+        <a className={s.email} href={`mailto:${email}`}>
+          <span className={s.emailText}>{email}</span>
+          <span className={s.emailArrow} aria-hidden="true"><ArrowUpRight size={28} /></span>
+        </a>
+        <div className={s.bottom}>
           <ul className={s.links}>
-            {items.map((l) => (
+            {elsewhere.map((l) => (
               <li key={l.label}>
-                <a href={l.href} {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
-                  {l.label} <span aria-hidden="true">↗</span>
+                <a href={l.href} target="_blank" rel="noopener">
+                  {l.label}
+                  <ArrowUpRight size={12} />
                 </a>
               </li>
             ))}

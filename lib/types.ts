@@ -43,6 +43,9 @@ export type Profile = {
   headline: { lines: string[]; emphasis: string };  // last word of the last line is set in italic
   intro: Rich;
   portrait: Image;
+  /** Handwritten lines around the hero polaroid. Her words only. */
+  portraitCaption?: string;
+  portraitNote?: string;
   email: string;
   links: { linkedin: string; resume: string; medium: string; twitter: string; instagram: string };
 };
@@ -50,21 +53,32 @@ export type Profile = {
 // ── Case studies ────────────────────────────────────────────────
 export type Block =
   | { type: "p"; text: Rich; lead?: boolean }
-  | { type: "h3"; text: string }
+  /** id + menu: list this sub-heading under its section in the section menu. */
+  | { type: "h3"; text: string; id?: string; menu?: string }
   | { type: "list"; items: Rich[] }
-  | { type: "figure"; images: Image[]; size?: "full" | "small" }
+  /** caption: one sentence, "[what is on screen], so [who] can [do what]". */
+  | { type: "figure"; images: Image[]; size?: "full" | "small"; caption?: string }
   | { type: "roleTeam"; role: Rich; team: string[] }
   | { type: "outcomes"; items: { value: string; label: string }[] }
   | { type: "decisions"; items: { art: DecisionArt; text: Rich }[] }
-  | { type: "steps"; items: Step[] };
+  | { type: "steps"; items: Step[] }
+  /** Cards with a line drawing on top, a title and a line of text (e.g. user types). */
+  | { type: "illustrated"; items: { art: DecisionArt; title: string; text: Rich }[] }
+  /** Numbered cards with a short title, e.g. constraints. */
+  | { type: "cards"; items: { title: string; text: Rich }[] }
+  /** Image still to come. Shows a grey box on localhost only; never rendered in a production build. */
+  | { type: "placeholder"; label: string; caption?: string };
 
-export type DecisionArt = "name" | "whitelist" | "limits" | "theme" | "yearly" | "badge";
+export type DecisionArt = "name" | "whitelist" | "limits" | "theme" | "yearly" | "badge" | "basicUser" | "primeUser" | "pricingFixed" | "lockRisk";
 
-export type Step = { title: string; blocks: Block[] };
+/** id: anchor for the section menu; menu: its short name there. */
+export type Step = { id?: string; title: string; menu?: string; blocks: Block[] };
 
 export type Section = {
   id: string;
   title: string;
+  /** Short name for the section menu (defaults to title). */
+  menu?: string;
   /** Hidden sections stay in the file but don't render (e.g. waiting on real numbers). */
   hidden?: boolean;
   blocks: Block[];
@@ -72,8 +86,12 @@ export type Section = {
 
 export type CaseStudy = {
   slug: string;
+  /** false = draft: kept in content/ but no page is built. Drafts may hold [OPEN: …] notes; those never ship. */
+  published?: boolean;
   title: string;
   description: string;   // for search engines / link previews only
   cover: Image & { background?: [string, string] };
   sections: Section[];
+  /** The project teased at the end of the page. Links only if that case study is published. */
+  next?: { slug: string; title: string };
 };

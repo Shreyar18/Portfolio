@@ -9,7 +9,7 @@ export default function About() {
         <Image src={about.photo.src} alt={about.photo.alt} width={about.photo.width} height={about.photo.height} sizes="(max-width: 760px) 60vw, 280px" />
       </figure>
       <div>
-        <h2 id="about-title" className="title-lg">Off the clock</h2>
+        <h2 id="about-title" className="title-lg">{about.title}</h2>
         {about.paragraphs.map((p, i) => (
           <p key={i} className={i === 0 ? s.lead : s.p}>{p}</p>
         ))}

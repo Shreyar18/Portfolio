@@ -8,13 +8,15 @@ export const profile: Profile = {
   // Her chosen headline. Don't change it without her say-so.
   headline: { lines: ["Designer who likes", "to build, and thinks", "in"], emphasis: "systems" },
   intro:
-    "I'm Shreya, a product designer with 5+ years of experience, currently at FYERS. I've also worked in gaming and B2C, on products used by **1M+ users**.",
+    "I'm Shreya, a product designer with 4.5+ years of experience, currently at FYERS. I've also worked in gaming and B2C, on products used by **1M+ users**.",
   portrait: {
     src: "/img/portrait.jpg",
     alt: "Shreya R, smiling, hair blowing in the wind against a blue sky",
     width: 800,
     height: 1000,
   },
+  // Placeholder lines taken from her own About text. Replace with her lines.
+  portraitCaption: "halfway up a climb",
   email: "rshreya.design@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/r-shreya",
@@ -66,12 +68,21 @@ export const writing: Link[] = [
 
 export const about = {
   photo: { src: "/img/about.jpg", alt: "Shreya R, outdoors on a windy day", width: 1000, height: 1000 },
+  title: "About me",
   paragraphs: [
-    "Happiest on a trail, a bike, or two feet from a net. Most weekends I'm halfway up a climb, insisting the next ridge is the last one. It never is.",
-    "The rest of my free time goes to comics: reading too many, then drawing my own. And if there's a badminton court or a table tennis table nearby, I'll find it.",
+    "I'm a bit of an adventurer. Most weekends I'm out on a trek, halfway up a climb, insisting the next ridge is the last one. It never is.",
+    "In my free time I read comics, draw my own illustrations, and play table tennis and badminton. At home, there's Mimi, my cat.",
   ],
   facts: [
     { label: "Studied", value: "B.E. Electrical & Electronics, NMAMIT" },
     { label: "Certified", value: "NISM VII, VIII & XII" },
   ],
+};
+
+// Illustrations and brand work, shown as a strip that scrolls on its own.
+// Add images to public/img/art/ and list them here. With no images the section
+// shows grey placeholder tiles on localhost and is left out of the live site.
+export const artwork = {
+  title: "Illustration & brand work",
+  items: [] as { src: string; alt: string; width: number; height: number }[],
 };

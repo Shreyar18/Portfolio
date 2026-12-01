@@ -1,19 +1,43 @@
-.footer { background: var(--dark); color: #f4f1ea; }
+.footer { padding-inline: var(--side); }
 .inner {
-  width: min(1160px, calc(100% - 2 * var(--side))); margin-inline: auto;
-  display: flex; align-items: center; justify-content: space-between; gap: clamp(32px, 6vw, 96px);
-  padding: clamp(48px, 8vw, 88px) 0;
+  width: min(1000px, 100%); margin-inline: auto;
+  padding: clamp(56px, 9vw, 104px) 0 clamp(28px, 4vw, 40px);
+  border-top: 1px solid var(--line-2);
 }
-.art { position: relative; flex: 0 1 600px; width: 600px; max-width: 100%; min-width: 0; }
-.still { width: 100%; height: auto; }
-.canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
-.live .canvas { opacity: 1; }
-.contact { flex: none; }
-.links { list-style: none; display: grid; gap: 10px; }
-.links a { font-size: 18px; color: #f4f1ea; opacity: .85; transition: opacity .2s; }
-.links a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
-.copy { margin-top: 32px; font-size: 14px; color: rgba(244, 241, 234, .6); }
-@media (max-width: 760px) {
-  .inner { flex-direction: column; align-items: flex-start; }
-  .art { width: 100%; }
+
+/* The email is the footer's one action: large, in the display serif */
+.email {
+  display: inline-flex; align-items: flex-start; gap: 0.2em; max-width: 100%;
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(26px, 6.4vw, 68px); line-height: 1.05; letter-spacing: -0.025em;
+  color: var(--text);
+}
+.emailText {
+  min-width: 0; overflow-wrap: anywhere;
+  text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em; text-decoration-color: transparent;
+  transition: text-decoration-color .3s var(--ease);
+}
+.email:hover .emailText { text-decoration-color: var(--text); }
+.emailArrow { flex: none; margin-top: 0.12em; transition: transform .45s var(--ease); }
+.emailArrow svg { width: 0.5em; height: 0.5em; }
+.email:hover .emailArrow { transform: translate(4px, -4px); }
+
+.bottom {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 20px 32px;
+  margin-top: clamp(40px, 6vw, 72px);
+}
+.links { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.links a {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 16px; color: var(--muted); transition: color .2s;
+}
+.links a:hover { color: var(--text); }
+.links svg { transition: transform .3s var(--ease); }
+.links a:hover svg { transform: translate(2px, -2px); }
+.copy { font-size: 14px; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .bottom { flex-direction: column; align-items: flex-start; }
+  .links { gap: 12px 24px; }
 }

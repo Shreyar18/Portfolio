@@ -19,6 +19,13 @@
 .tocActive { font-weight: 500; }
 .tocNum { font: 500 12px/1.9 var(--mono); color: var(--line-3); }
 .tocActive .tocNum { color: var(--text); }
+.tocGroup { display: grid; }
+.tocSub { display: grid; margin: 4px 0 8px 9px; padding-left: 14px; border-left: 1px solid var(--line-2); }
+.toc .tocSub a { position: relative; padding: 5px 0; font-size: 13.5px; }
+.tocSubActive { color: var(--text) !important; font-weight: 500; }
+.tocSubActive::before { content: ""; position: absolute; left: -15.5px; top: 4px; bottom: 4px; width: 2px; background: var(--text); border-radius: 2px; }
+.anchor { scroll-margin-top: 96px; }
+.h3.anchor:not(:first-child) { margin-top: 72px; font-size: 22px; }
 
 /* ── Reading type: sub-heads 20px black, body 16px grey, bold/italic turn black ── */
 .h3 { margin: 32px 0 10px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
@@ -31,12 +38,15 @@
 .list li { position: relative; padding-left: 22px; }
 .list li::before { content: ""; position: absolute; left: 4px; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
 
-.figure { margin: 24px 0; display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: center; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+.figureWrap { margin: 24px 0; }
+.caption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.figure { margin: 0; display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: center; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
 .figure img { width: 100%; height: auto; cursor: zoom-in; }
 .small { padding: clamp(20px, 5vw, 48px); }
 .small img { width: auto; max-width: 100%; border-radius: 10px; min-width: 0; flex: 0 1 auto; }
 
 .roleTeam { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; margin-top: 40px; }
+.roleTeam + .h3 { margin-top: 40px; }
 .team { list-style: none; display: grid; gap: 4px; }
 
 .outcomes { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line-2); }
@@ -54,13 +64,31 @@
   width: 100%; height: auto; aspect-ratio: 3 / 2; background: var(--surface-2); border-bottom: 1px solid var(--line);
   fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
 }
+.illustrated { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.dec .illBody { padding: 16px 18px 20px; }
+.dec .illBody p { padding: 0; }
+.illTitle { margin: 0 0 6px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
 .fw { fill: #fff; }
 .fg { fill: var(--surface-3); }
 .fk { fill: var(--text); }
 .word { fill: var(--text); stroke: none; font: 600 17px var(--font); text-anchor: middle; }
 
+/* Numbered cards (constraints) */
+.cards { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cardItem { padding: 20px 22px 22px; border: 1px solid var(--line); border-radius: var(--radius); }
+.cardNum { font: 500 12px/1 var(--mono); color: var(--muted); }
+.cardTitle { margin: 12px 0 8px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
+
+/* Image still to come (localhost only) */
+.placeholder {
+  display: grid; place-items: center; aspect-ratio: 16 / 9; padding: 24px; border-radius: 12px;
+  background: var(--surface-2); border: 1.5px dashed var(--line-3);
+  font: 500 13px/1.5 var(--mono); color: var(--muted); text-align: center;
+}
+
 /* Journey: numbered steps on a rail */
 .steps { list-style: none; display: grid; }
+.decisions + .steps, .illustrated + .steps { margin-top: 64px; }
 .step { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 20px; padding-bottom: 56px; }
 .step:last-child { padding-bottom: 0; }
 .step::before { content: ""; position: absolute; left: 17.5px; top: 40px; bottom: 8px; width: 1px; background: var(--line-2); }
@@ -73,9 +101,17 @@
 .stepTitle { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; line-height: 36px; }
 
 /* End of page */
-.end { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line); }
-.endLink { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 100px; background: var(--text); color: #fff; font-weight: 500; }
-.endLink:hover { background: #000; }
+.next { display: grid; gap: 10px; margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line); }
+.nextLabel { font-size: 15px; color: var(--muted); }
+.nextTitle {
+  display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px;
+  font-family: var(--display); font-weight: 500; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.02em;
+}
+.nextTitle svg { align-self: center; transition: transform .4s var(--ease); }
+a.next:hover .nextTitle svg { transform: translate(4px, -4px); }
+a.next:hover .nextTitle { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.nextSoon { font-family: var(--font); font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.nextOff { cursor: default; }
 
 /* Image viewer */
 .viewer {
@@ -102,13 +138,20 @@
   .toc a { flex: none; padding: 8px 14px; border-radius: 100px; background: var(--surface-2); }
   .tocActive { background: var(--text) !important; color: #fff !important; }
   .tocNum { display: none; }
+  .tocGroup { display: contents; }
+  .tocSub { display: none; }
 }
 @media (max-width: 760px) {
+  .cards { grid-template-columns: 1fr; }
   .decisions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .roleTeam { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
   .decisions, .outcomes { grid-template-columns: 1fr; }
+  .illustrated { gap: 10px; }
+  .dec .illBody { padding: 12px 12px 14px; }
+  .illTitle { font-size: 15px; }
+  .dec .illBody p { font-size: 14px; }
   .outcomes li { padding: 20px 0; }
   .outcomes li + li { border-left: 0; border-top: 1px solid var(--line-2); }
   .step { grid-template-columns: 28px minmax(0, 1fr); gap: 14px; }

@@ -42,6 +42,7 @@
 .caption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--muted); }
 .figure { margin: 0; display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: center; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
 .figure img { width: 100%; height: auto; cursor: zoom-in; }
+.videoBox video { display: block; width: 100%; height: auto; cursor: zoom-in; }
 .small { padding: clamp(20px, 5vw, 48px); }
 .small img { width: auto; max-width: 100%; border-radius: 10px; min-width: 0; flex: 0 1 auto; }
 

@@ -24,6 +24,8 @@ export type CardMedia =
 export type WorkCard = {
   slug: string;
   title: string;
+  /** One sentence under the title: what changed and what she owned. Her words only. */
+  summary?: string;
   /** One real, verified result. Never invent numbers. Leave undefined if there is none yet. */
   result?: { value: string; label: string };
   media: CardMedia;
@@ -43,6 +45,8 @@ export type Profile = {
   headline: { lines: string[]; emphasis: string };  // last word of the last line is set in italic
   intro: Rich;
   portrait: Image;
+  /** Small round photo in the nav. */
+  avatar: Image;
   /** Handwritten lines around the hero polaroid. Her words only. */
   portraitCaption?: string;
   portraitNote?: string;
@@ -66,6 +70,8 @@ export type Block =
   | { type: "illustrated"; items: { art: DecisionArt; title: string; text: Rich }[] }
   /** Numbered cards with a short title, e.g. constraints. */
   | { type: "cards"; items: { title: string; text: Rich }[] }
+  /** Short muted looping video (e.g. a click-through prototype). */
+  | { type: "video"; src: string; poster: string; label: string; width: number; height: number; caption?: string }
   /** Image still to come. Shows a grey box on localhost only; never rendered in a production build. */
   | { type: "placeholder"; label: string; caption?: string };
 

@@ -20,12 +20,12 @@ export const fyersPrime: CaseStudy = {
     "Case study: how Shreya R designed FYERS Prime, a yearly membership for active traders, from the Prime page and checkout to what members see after joining.",
   cover: {
     ...img(
-      "cover.jpg",
-      1072,
-      540,
-      "FYERS Prime promo: Unlock FYERS Prime, a premium membership with trading advantages, beside an open gift box with a glowing gold coin",
+      "thumb.jpg",
+      2400,
+      1200,
+      "Prime, a membership program for FYERS: the Prime page and the member page on web, on a deep blue background",
     ),
-    background: ["#111112", "#2332e2"],
+    background: ["#0c0c14", "#1c27c9"],
   },
   next: { slug: "onboarding", title: "Sign up enhancement" },
   sections: [
@@ -154,8 +154,13 @@ export const fyersPrime: CaseStudy = {
         },
         { type: "h3", text: "Final output", id: "final-output", menu: "Final output" },
         {
-          type: "placeholder",
-          label: "one video covering the Prime page, checkout, feature limits, the member page and events",
+          type: "video",
+          src: "/video/prime-checkout.mp4",
+          poster: "/img/prime/checkout-poster.jpg",
+          width: 1920,
+          height: 1080,
+          label: "Prototype: tapping Unlock Prime on the Prime page, adding a UPI ID, paying, then landing on the member page as Prime is activated",
+          caption: "From the Prime page to an active membership: Unlock Prime, add a UPI ID, pay, and land on the member page.",
         },
         {
           type: "steps",

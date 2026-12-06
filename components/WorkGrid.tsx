@@ -12,30 +12,37 @@ export default function WorkGrid() {
     <section id="work" className="frame section" aria-labelledby="work-title">
       <h2 id="work-title" className="title-lg">Selected work</h2>
       <div className={s.grid}>
-        {work.map((card) => <WorkCard key={card.slug} card={card} />)}
+        {work.map((card, i) => (
+          <div key={card.slug} style={{ "--i": i } as React.CSSProperties}><WorkCard card={card} /></div>
+        ))}
       </div>
     </section>
   );
 }
 
 function WorkCard({ card }: { card: Card }) {
+  const cta =
+    card.target.kind === "case" ? "Read case study" : card.target.kind === "external" ? "Read the article" : "Coming soon";
   const body = (
     <>
-      <div className={s.media}><Media media={card.media} lead={card.lead} /></div>
+      <div className={s.media}><Media media={card.media} lead /></div>
       <div className={s.body}>
-        <div>
+        <div className={s.text}>
           <h3 className={s.title}>{card.title}</h3>
+          {card.summary && <p className={s.summary}>{card.summary}</p>}
           {card.result && (
             <p className={s.result}><b>{card.result.value}</b> {card.result.label}</p>
           )}
         </div>
-        {card.target.kind === "soon"
-          ? <span className={s.soon}>Coming soon</span>
-          : <span className={s.arrow} aria-hidden="true"><ArrowUpRight size={18} /></span>}
+        {card.target.kind === "soon" ? (
+          <span className={s.soon}>{cta}</span>
+        ) : (
+          <span className={s.ctaLabel}>{cta} <ArrowUpRight size={14} /></span>
+        )}
       </div>
     </>
   );
-  const cls = `${s.card} ${card.lead ? s.lead : ""}`;
+  const cls = s.card;
   if (card.target.kind === "case") {
     // Fail the build rather than ship a card that leads to a 404.
     if (!getCaseStudy(card.slug)) throw new Error(`Work card "${card.slug}" links to a case study that doesn't exist in content/case-studies.`);

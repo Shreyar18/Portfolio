@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import WorkGrid from "@/components/WorkGrid";
+import ThemeOnScroll from "@/components/ThemeOnScroll";
 import Experience from "@/components/Experience";
 import More from "@/components/More";
 import About from "@/components/About";
@@ -10,6 +11,7 @@ export default function Home() {
     <>
       <Hero />
       <WorkGrid />
+      <ThemeOnScroll target="work" />
       <Experience />
       <More />
       <About />

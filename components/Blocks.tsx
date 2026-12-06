@@ -97,6 +97,27 @@ function BlockView({ block: b }: { block: Block }) {
           ))}
         </ol>
       );
+    case "video":
+      return (
+        <figure className={s.figureWrap}>
+          <div className={`${s.figure} ${s.videoBox}`}>
+            <video
+              src={b.src}
+              poster={b.poster}
+              width={b.width}
+              height={b.height}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label={b.label}
+              data-zoom
+            />
+          </div>
+          {b.caption && <figcaption className={s.caption}>{b.caption}</figcaption>}
+        </figure>
+      );
     case "placeholder":
       if (process.env.NODE_ENV === "production") return null;
       return (

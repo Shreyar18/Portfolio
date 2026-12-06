@@ -1,41 +1,55 @@
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.card {
-  display: flex; flex-direction: column;
-  border-radius: calc(var(--radius) + 4px); padding: 8px;
-  background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
-  transition: box-shadow .4s var(--ease), translate .4s var(--ease);
-}
-a.card:hover { translate: 0 -3px; box-shadow: inset 0 0 0 1px var(--line-2), 0 24px 48px -28px rgba(20, 20, 30, 0.35); }
-.lead { grid-column: 1 / -1; }
+/* One project per card: the work on top, title and summary below.
+   On scroll the cards stack: each one pins under the nav and the next slides over it. */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+/* min-width: 0 keeps a wide picture from stretching its card past the column (Safari) */
+.grid > * { position: sticky; top: calc(88px + var(--i, 0) * 14px); min-width: 0; }
 
-.media { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--surface-2); aspect-ratio: 2 / 1; container-type: size; }
-.lead .media { aspect-ratio: 16 / 8; }
+.card {
+  display: flex; flex-direction: column; overflow: hidden; width: 100%; min-width: 0;
+  border-radius: calc(var(--radius) + 8px);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow .4s var(--ease), background-color .6s var(--ease);
+}
+a.card:hover { box-shadow: inset 0 0 0 1px var(--line-2), 0 28px 56px -32px rgba(0, 0, 0, 0.45); }
+
+.media { position: relative; min-width: 0; aspect-ratio: 16 / 8; margin: 10px 10px 0; border-radius: var(--radius); overflow: hidden; background: var(--surface-3); }
 .imageWrap { position: absolute; inset: 0; display: grid; place-items: center; }
 .fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
-.contain { width: 100%; max-width: 1000px; height: auto; transition: transform .8s var(--ease); }
-a.card:hover .fill, a.card:hover .contain { transform: scale(1.025); }
-.mock { position: absolute; inset: 0; display: grid; place-items: center; }
-/* Illustrations are drawn at a fixed size; shrink them to fit shorter cards */
-.mock > * { scale: 0.8; }
-@container (max-height: 320px) { .mock > * { scale: 0.68; } }
+.contain { width: 100%; height: 100%; object-fit: contain; transition: transform .8s var(--ease); }
+a.card:hover .fill, a.card:hover .contain { transform: scale(1.02); }
+.mock { position: absolute; inset: 0; display: grid; place-items: center; container-type: size; }
+.mock > * { scale: 0.85; }
+@container (max-height: 320px) { .mock > * { scale: 0.7; } }
 @container (max-height: 260px) { .mock > * { scale: 0.58; } }
-@container (max-height: 210px) { .mock > * { scale: 0.48; } }
+@container (max-height: 200px) { .mock > * { scale: 0.46; } }
 
-.body { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 20px 12px 12px; }
-.title { font-size: clamp(19px, 1.8vw, 22px); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; max-width: 30ch; }
-.lead .title { font-family: var(--display); font-weight: 500; font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.02em; }
-.result { margin-top: 6px; font-size: 15px; color: var(--muted); }
+.body { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 32px; padding: 24px clamp(20px, 3vw, 32px) 28px; }
+.text { min-width: 0; }
+.title { font-family: var(--display); font-weight: 500; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -0.02em; }
+.summary { margin-top: 8px; max-width: 60ch; font-size: 16px; line-height: 1.6; color: var(--muted); }
+.result { margin-top: 10px; font-size: 15px; color: var(--muted); }
 .result b { color: var(--text); font-weight: 600; }
 
-.arrow {
-  flex: none; width: 42px; height: 42px; border-radius: 50%;
-  display: grid; place-items: center;
-  box-shadow: inset 0 0 0 1px var(--line-2);
-  transition: background-color .3s, color .3s, box-shadow .3s;
+.ctaLabel {
+  flex: none; display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 100px;
+  background: var(--text); color: var(--bg); font-weight: 500; font-size: 15px; white-space: nowrap;
+  transition: background-color .6s, color .6s;
 }
-a.card:hover .arrow { background: var(--text); color: #fff; box-shadow: none; }
-.soon { flex: none; font-size: 14px; color: var(--muted); white-space: nowrap; padding-bottom: 2px; }
+.ctaLabel svg { transition: transform .35s var(--ease); }
+a.card:hover .ctaLabel svg { transform: translate(2px, -2px); }
+.soon { flex: none; font-size: 15px; color: var(--muted); white-space: nowrap; }
+
+/* Covered cards shrink back a little, like a deck (browsers with scroll-linked animation) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .grid > * { animation: settle linear both; animation-timeline: view(); animation-range: exit-crossing 0% exit-crossing 60%; }
+    @keyframes settle { to { scale: 0.94; filter: brightness(0.9); } }
+  }
+}
 
 @media (max-width: 760px) {
-  .grid { grid-template-columns: 1fr; }
+  .grid > * { position: static; }
+  .media { aspect-ratio: 2 / 1; }
+  .body { flex-direction: column; align-items: flex-start; }
 }

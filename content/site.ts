@@ -10,11 +10,12 @@ export const profile: Profile = {
   intro:
     "I'm Shreya, a product designer with 4.5+ years of experience, currently at FYERS. I've also worked in gaming and B2C, on products used by **1M+ users**.",
   portrait: {
-    src: "/img/portrait.jpg",
-    alt: "Shreya R, smiling, hair blowing in the wind against a blue sky",
-    width: 800,
-    height: 1000,
+    src: "/img/portrait-trek.jpg",
+    alt: "Shreya R on a mountain trek, smiling and shading her eyes from the sun, with a backpack and trekking pole",
+    width: 1206,
+    height: 1345,
   },
+  avatar: { src: "/img/about.jpg", alt: "", width: 1000, height: 1000 },
   // Placeholder lines taken from her own About text. Replace with her lines.
   portraitCaption: "halfway up a climb",
   email: "rshreya.design@gmail.com",
@@ -84,5 +85,16 @@ export const about = {
 // shows grey placeholder tiles on localhost and is left out of the live site.
 export const artwork = {
   title: "Illustration & brand work",
-  items: [] as { src: string; alt: string; width: number; height: number }[],
+  items: [
+    { src: "/img/art/art-5.jpg", width: 1206, height: 1206, alt: "Illustration of a black cat asleep on a cloud-shaped cushion beside a smiling star pillow, under a window", original: { src: "/img/art/art-5-original.jpg", width: 1206, height: 1204, alt: "Original photo: a black cat asleep against a cloud-shaped cushion beside a star pillow" } },
+    { src: "/img/art/art-3.jpg", width: 1206, height: 1182, alt: "Flat vector illustration of snow-covered mountains under a cloudy blue sky", original: { src: "/img/art/art-3-original.jpg", width: 1206, height: 1191, alt: "Original photo: snow-covered mountains under a cloudy sky" } },
+    { src: "/img/art/art-4.jpg", width: 1206, height: 1185, alt: "Flat vector illustration of a black dog with a blue collar, mouth open, against a green background", original: { src: "/img/art/art-4-original.jpg", width: 1206, height: 1201, alt: "Original photo: a black dog with a blue collar, mouth open, in front of greenery" } },
+    { src: "/img/art/art-1.jpg", width: 1206, height: 1211, alt: "Digital illustration of a smiling woman in a yellow floral kurta, chin on her hand, reaching toward a clay pot", original: { src: "/img/art/art-1-original.jpg", width: 1206, height: 1204, alt: "Original photo: the woman in a yellow floral kurta at a pottery wheel, holding clay" } },
+    { src: "/img/art/art-2.jpg", width: 1206, height: 1187, alt: "Soft line illustration of a laughing girl with long pale hair and pink bows, one arm raised, with yellow sparkles" },
+    { src: "/img/art/art-6.jpg", width: 1206, height: 878, alt: "Bold flat portrait of a woman with a dark bob and round yellow glasses against purple and pink" },
+  ] as {
+    src: string; alt: string; width: number; height: number;
+    /** The photo the illustration was drawn from; shown on hover. */
+    original?: { src: string; alt: string; width: number; height: number };
+  }[],
 };

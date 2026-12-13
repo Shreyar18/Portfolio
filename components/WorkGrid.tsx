@@ -37,7 +37,10 @@ function WorkCard({ card }: { card: Card }) {
         {card.target.kind === "soon" ? (
           <span className={s.soon}>{cta}</span>
         ) : (
-          <span className={s.ctaLabel}>{cta} <ArrowUpRight size={14} /></span>
+          <span className={s.ctaLabel}>
+            {cta}
+            {card.target.kind === "external" && <ArrowUpRight size={14} />}
+          </span>
         )}
       </div>
     </>

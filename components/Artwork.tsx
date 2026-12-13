@@ -24,6 +24,18 @@ const usePhone = () => useSyncExternalStore(subscribe, () => window.matchMedia(P
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 type Turn = { dir: "next" | "prev"; to: number };
+
+const decoded = new Map<string, Promise<void>>();
+function decode(src: string) {
+  let p = decoded.get(src);
+  if (!p) {
+    const img = new window.Image();
+    img.src = src;
+    p = img.decode().catch(() => undefined);
+    decoded.set(src, p);
+  }
+  return p;
+}
 /** 0 waiting · 1 garden · 2 closed book · 3 cover opening · 4 open, art showing */
 type Stage = 0 | 1 | 2 | 3 | 4;
 
@@ -64,6 +76,12 @@ export default function Artwork() {
     };
   }, []);
 
+  // Once the book is opening, quietly load every picture so page turns never wait on the network.
+  useEffect(() => {
+    if (stage < 3) return;
+    items.forEach((it) => { decode(it.src); if (it.original) decode(it.original.src); });
+  }, [stage, items]);
+
   // Keep the spread aligned when switching between one and two pages.
   const at = per === 2 ? start - (start % 2) : start;
   const last = Math.max(0, Math.ceil(items.length / per) * per - per);
@@ -73,10 +91,12 @@ export default function Artwork() {
       if (turn || stage < 4) return;
       const to = dir === "next" ? at + per : at - per;
       if (to < 0 || to > last) return;
-      if (reduceMotion()) setStart(to);
-      else setTurn({ dir, to });
+      if (reduceMotion()) return setStart(to);
+      // Wait until the pictures it lands on are decoded, so nothing pops in mid-turn
+      const srcs = items.slice(Math.min(to, at), Math.max(to, at) + per).map((it) => it.src);
+      Promise.all(srcs.map(decode)).then(() => setTurn((cur) => cur ?? { dir, to }));
     },
-    [at, per, last, turn, stage],
+    [at, per, last, turn, stage, items],
   );
 
   const finish = () => {
@@ -125,7 +145,7 @@ export default function Artwork() {
         </svg>
         <Butterflies />
         <div className={s.lawn}>
-          <div className={`${s.book} ${per === 1 ? s.single : ""}`}>
+          <div className={`${s.book} ${per === 1 ? s.single : ""}`} data-turning={turn?.dir}>
             <div className={s.stack} aria-hidden="true" />
             {per === 2 ? (
               <>
@@ -194,7 +214,7 @@ function Plate({ item, original, onToggle }: { item: Item; original: boolean; on
   return (
     <figure className={`${s.plate} ${has && original ? s.showOriginal : ""}`}>
       <div className={s.frameImg} onClick={has ? onToggle : undefined} style={has && onToggle ? { cursor: "pointer" } : undefined}>
-        <Image src={item.src} alt={item.alt} width={item.width} height={item.height} sizes="(max-width: 640px) 80vw, 460px" />
+        <Image src={item.src} alt={item.alt} width={item.width} height={item.height} sizes="(max-width: 640px) 80vw, 460px" loading="eager" />
         {item.original && (
           <Image
             className={s.original}

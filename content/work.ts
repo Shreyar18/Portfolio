@@ -30,7 +30,7 @@ export const work: WorkCard[] = [
     slug: "wealth-view",
     title: "Wealth view and holdings transfer for FYERS",
     media: { kind: "mock", mock: "wealth" },
-    target: { kind: "soon" },
+    target: { kind: "case" },
   },
   {
     slug: "khelgully",

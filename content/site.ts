@@ -84,7 +84,7 @@ export const about = {
   title: "About me",
   paragraphs: [
     // Her facts (13 Dec 2026): from Udupi, grew up on the coast, loves the mountains.
-    "I'm Shreya, from Udupi. I grew up by the sea, but I love the mountains. Most weekends I'm out on a trek, halfway up a climb, insisting the next ridge is the last one. It never is.",
+    "I'm Shreya, from Udupi. I grew up by the sea, and I love the mountains just as much. Most weekends I'm out on a trek, halfway up a climb, insisting the next ridge is the last one. It never is.",
     "In my free time I read comics, draw my own illustrations, and play table tennis and badminton.",
   ],
   facts: [

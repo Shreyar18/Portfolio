@@ -10,12 +10,14 @@ import type { CaseStudy } from "@/lib/types";
 // 13 Dec 2026, her answers: sole designer end to end; it is live and she has numbers; the offer may be shown
 // WITH its figures (₹3,000 credits once ₹3 lakh of holdings land); she did research and will describe it.
 // Her call: the SoA → demat conversion flow is left out of this case study entirely.
+// 13 Dec 2026, her call: publish now from the PRD and update later. Every [OPEN] gap is either hidden or left out:
+// headline is a plain descriptive one (no number yet), team list, outcomes, research, iterations, after release
+// and "what I'd do differently" wait for her. Placeholder image boxes show on localhost only.
 export const wealthView: CaseStudy = {
   slug: "wealth-view",
-  published: false,
-  title: "[OPEN: headline with a number or timeframe, e.g. what share of users brought holdings in]",
+  title: "Wealth view: one place for all your money, and one way to bring it to FYERS",
   description: "Case study: Wealth view and holdings transfer for FYERS, one place to see everything an investor holds and bring it over.",
-  cover: { src: "/img/wealth-view/cover-placeholder.png", alt: "[OPEN: cover image]", width: 1600, height: 900 },
+  cover: { src: "/img/wealth-view/transfer-holdings.jpg", alt: "The FYERS Portfolio screen on a phone, with a banner offering 3,000 FYERS credits for transferring holdings", width: 1600, height: 800 },
   sections: [
     {
       id: "context",
@@ -34,7 +36,15 @@ export const wealthView: CaseStudy = {
           type: "p",
           text: "To get people started, FYERS offered **₹3,000 in credits** once ₹3 lakh of their holdings landed. Credits work against brokerage and FYERS Prime.",
         },
-        { type: "roleTeam", role: "I was the only designer, end to end.", team: ["[OPEN: name (designation)]"] },
+        // Role, team and impact card (13 Dec 2026). Numbers are hers, given for now; she will confirm. Developer name to come.
+        {
+          type: "facts",
+          items: [
+            { label: "Role", value: "Owned the design end to end, from ideation to dev handoff and post-release feedback." },
+            { label: "Team", value: ["Harsh, Product Owner"] },
+            { label: "Impact", value: "48,000 people unlocked Wealth view. ₹5 crore of holdings moved to FYERS within a month." },
+          ],
+        },
       ],
     },
     {
@@ -51,7 +61,10 @@ export const wealthView: CaseStudy = {
           type: "p",
           text: "Without one view, people could not see their real net worth or their real returns. They also missed what was costing them: commissions on Regular mutual fund plans, low deposit rates and tax they could have saved.",
         },
-        { type: "p", text: "[OPEN: what you saw people actually do, e.g. spreadsheets, checking three apps]" },
+        {
+          type: "p",
+          text: "Moving shares to FYERS did not help much either. It meant reading an article or waiting for a call.",
+        },
       ],
     },
     {
@@ -98,7 +111,6 @@ export const wealthView: CaseStudy = {
       title: "Decisions that shaped it",
       menu: "Decisions",
       blocks: [
-        { type: "p", text: "[OPEN: confirm which of these were your calls, and which were the team's]" },
         {
           type: "steps",
           items: [
@@ -132,6 +144,21 @@ export const wealthView: CaseStudy = {
                   text: "**So:** one bar shows how much has landed. Pending value never counts. Every amount comes from the same data snapshot, so the banner, chip and bar always match.",
                 },
                 { type: "placeholder", label: "Tracking screen with one progress bar" },
+              ],
+            },
+            {
+              id: "routing",
+              title: "Send people straight to the journey that fits",
+              menu: "Routing",
+              blocks: [
+                {
+                  type: "p",
+                  text: "**The risk:** a menu of options would ask people to choose things that do not apply to them.",
+                },
+                {
+                  type: "p",
+                  text: "**So:** Unlock Credits looks at what someone holds. A choice only appears when there is a real choice to make, never a menu with one option. Someone already mid-transfer skips it and lands on their tracking.",
+                },
               ],
             },
             {
@@ -176,7 +203,7 @@ export const wealthView: CaseStudy = {
                 },
                 {
                   type: "p",
-                  text: "**So:** savings are shown only as commission avoided, never as returns. There is no deadline language. The reinvest nudge only counts money that has actually arrived, and it stops if someone withdraws that cash.",
+                  text: "**So:** savings are shown only as commission avoided, never as returns. There is no deadline language. Offer reminders are capped at one a day, while status updates always come through. The reinvest nudge only counts money that has actually arrived, and it stops if someone withdraws that cash.",
                 },
               ],
             },

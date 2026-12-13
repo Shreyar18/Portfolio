@@ -7,7 +7,6 @@ import { caseStudies, getCaseStudy } from "@/content/case-studies";
 import Blocks from "@/components/Blocks";
 import Toc from "@/components/Toc";
 import Lightbox from "@/components/Lightbox";
-import { ArrowUpRight } from "@/components/Icons";
 import s from "@/components/CaseStudy.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -41,7 +40,7 @@ function NextProject({ next }: { next: { slug: string; title: string } }) {
       <span className={s.nextLabel}>Next project</span>
       <span className={s.nextTitle}>
         {next.title}
-        {live ? <ArrowUpRight size={28} /> : <span className={s.nextSoon}>Coming soon</span>}
+        {!live && <span className={s.nextSoon}>Coming soon</span>}
       </span>
     </>
   );

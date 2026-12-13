@@ -27,7 +27,7 @@ export const fyersPrime: CaseStudy = {
     ),
     background: ["#0c0c14", "#1c27c9"],
   },
-  next: { slug: "onboarding", title: "Sign up enhancement" },
+  next: { slug: "wealth-view", title: "Wealth view and holdings transfer" },
   sections: [
     {
       id: "overview",
@@ -264,7 +264,7 @@ export const fyersPrime: CaseStudy = {
           poster: "/img/prime/nudges-poster.jpg",
           width: 1920,
           height: 1080,
-          label: "Prime nudges in close-up on Markets, the menu, the MTF order window, the MTF page and the charges sheet",
+          label: "Prime nudges shown on full screens: Markets, the menu, the MTF order window, the MTF page and the charges sheet",
           caption: "Prime nudges on Markets, the menu, MTF orders, the MTF page and charges, each naming the benefit for that screen.",
         },
           {

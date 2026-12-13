@@ -41,6 +41,30 @@ function BlockView({ block: b }: { block: Block }) {
           {b.caption && <figcaption className={s.caption}>{b.caption}</figcaption>}
         </figure>
       );
+    case "figureCards":
+      return (
+        <figure className={s.figureWrap}>
+          <div className={s.figCards}>
+            {b.cards.map((card, ci) => (
+              <div key={ci} className={s.figCard} style={card.background ? { background: card.background } : undefined}>
+                {card.images.map((img) => (
+                  <Image
+                    key={img.src}
+                    src={img.src}
+                    alt={img.alt}
+                    width={img.width}
+                    height={img.height}
+                    data-zoom
+                    sizes="(max-width: 760px) 90vw, 400px"
+                    style={img.maxWidth ? { maxWidth: `min(100%, ${img.maxWidth}px)` } : undefined}
+                  />
+                ))}
+              </div>
+            ))}
+          </div>
+          {b.caption && <figcaption className={s.caption}>{b.caption}</figcaption>}
+        </figure>
+      );
     case "roleTeam":
       return (
         <div className={s.roleTeam}>
@@ -53,6 +77,19 @@ function BlockView({ block: b }: { block: Block }) {
             <ul className={s.team}>{b.team.map((t) => <li key={t}>{t}</li>)}</ul>
           </div>
         </div>
+      );
+    case "facts":
+      return (
+        <dl className={s.factCard}>
+          {b.items.map((f) => (
+            <div key={f.label}>
+              <dt>{f.label}</dt>
+              {Array.isArray(f.value)
+                ? f.value.map((v) => <dd key={v}>{v}</dd>)
+                : <dd><RichText text={f.value} /></dd>}
+            </div>
+          ))}
+        </dl>
       );
     case "outcomes":
       return (
@@ -76,7 +113,11 @@ function BlockView({ block: b }: { block: Block }) {
         <ul className={s.illustrated}>
           {b.items.map((d) => (
             <li key={d.title} className={s.dec}>
-              <DecisionArt art={d.art} />
+              {d.image ? (
+                <Image className={s.decImg} src={d.image.src} alt={d.image.alt} width={d.image.width} height={d.image.height} sizes="(max-width: 760px) 50vw, 400px" />
+              ) : d.art ? (
+                <DecisionArt art={d.art} />
+              ) : null}
               <div className={s.illBody}>
                 <h3 className={s.illTitle}>{d.title}</h3>
                 <p><RichText text={d.text} /></p>

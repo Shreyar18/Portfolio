@@ -1,4 +1,4 @@
-.phone, .insights {
+.phone, .insights, .wealth, .transfer {
   --surface: #ffffff; --surface-2: #f2f2ef; --surface-3: #e9e9e5;
   --line: rgba(10,10,10,.09); --line-2: rgba(10,10,10,.15); --line-3: rgba(10,10,10,.3);
   --text: #0a0a0a; --body: #39393a; --muted: #6b6b6e; color: var(--text);
@@ -13,7 +13,7 @@
   box-shadow: inset 0 0 0 1px var(--line-2), 0 0 0 5px var(--surface-3), 0 0 0 6px var(--line-2), 0 30px 60px -30px rgba(20, 20, 30, .35);
   transition: transform .8s var(--ease);
 }
-[data-card]:hover .phone, [data-card]:hover .insights { transform: scale(1.035); }
+[data-card]:hover .phone, [data-card]:hover .insights, [data-card]:hover .wealth, [data-card]:hover .transfer { transform: scale(1.035); }
 .notch { position: absolute; top: 11px; left: 50%; width: 52px; height: 14px; margin-left: -26px; border-radius: 999px; background: var(--text); }
 .progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .progress i { position: relative; height: 3px; border-radius: 2px; background: rgba(10,10,10,.08); overflow: hidden; }
@@ -51,3 +51,52 @@
 .tip strong { font-size: 13px; font-weight: 600; line-height: 1.3; }
 .bulb { flex: none; width: 30px; height: 30px; border-radius: 6px; display: grid; place-items: center; background: var(--text); color: #fff; }
 .bulb svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Wealth view */
+.wealth, .transfer {
+  width: 300px; padding: 18px; display: flex; flex-direction: column; gap: 16px;
+  border-radius: 12px; background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-2), 0 30px 60px -30px rgba(20, 20, 30, .35);
+  transition: transform .8s var(--ease);
+}
+.wealthHead { font-size: 18px; font-weight: 600; letter-spacing: -0.025em; }
+.wealthBody { display: flex; align-items: center; gap: 20px; }
+.donut { flex: none; width: 96px; height: 96px; transform: rotate(0deg); transition: transform .9s var(--ease); }
+[data-card]:hover .donut { transform: rotate(90deg); }
+.donut circle { fill: none; stroke-width: 6; }
+.slice0 { stroke: var(--text); }
+.slice1 { stroke: var(--line-3); }
+.slice2 { stroke: rgba(10,10,10,.1); }
+.legend { flex: 1; display: grid; gap: 10px; list-style: none; }
+.legend li { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--body); }
+.legend li > i { flex: none; width: 8px; height: 8px; border-radius: 2px; }
+.legend li b { margin-left: auto; width: 28px; height: 6px; border-radius: 3px; background: rgba(10,10,10,.08); }
+.dot0 { background: var(--text); }
+.dot1 { background: var(--line-3); }
+.dot2 { background: rgba(10,10,10,.1); }
+
+/* Transfer holdings */
+.brokers { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; }
+.brokers span { flex: 1; padding: 9px 10px; border-radius: 8px; text-align: center; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+.brokers .to { background: var(--text); color: #fff; box-shadow: none; }
+.brokers svg { flex: none; width: 22px; fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .6s var(--ease); }
+[data-card]:hover .brokers svg { transform: translateX(3px); }
+.rows { display: grid; gap: 8px; list-style: none; }
+.rows li { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--body); }
+.rows li b { flex: 1; height: 6px; border-radius: 3px; background: rgba(10,10,10,.08); }
+.rows li i { flex: none; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; background: rgba(10,10,10,.08); color: transparent; transition: background-color .35s, color .35s; }
+.rows svg { width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+[data-card]:hover .rows li i { background: var(--text); color: #fff; }
+[data-card]:hover .rows li:nth-child(2) i { transition-delay: .15s; }
+[data-card]:hover .rows li:nth-child(3) i { transition-delay: .3s; }
+.transfer .cta { margin-top: 0; }
+
+/* Wealth view + holdings transfer, shown as one project */
+.pair { position: relative; width: 420px; height: 300px; }
+.pairBack, .pairFront { position: absolute; transition: transform .8s var(--ease); }
+.pairBack { right: 0; top: 0; transform: rotate(4deg); }
+.pairFront { left: 0; bottom: 0; transform: rotate(-3deg); }
+.pairBack .transfer, .pairFront .wealth { transform: none !important; }
+[data-card]:hover .pairBack { transform: rotate(6deg) translate(10px, -6px); }
+[data-card]:hover .pairFront { transform: rotate(-4deg) translate(-10px, 6px); }
+@media (max-width: 760px) { .pair { transform: scale(.72); } }

@@ -19,6 +19,7 @@ export const work: WorkCard[] = [
   },
   {
     slug: "onboarding",
+    hidden: true, // her call, 13 Dec 2026: off the page for now
     title: "Rebuilding account opening at FYERS",
     summary: "I rebuilt the account opening journey around where people actually gave up.",
     result: { value: "27.5% → 45.9%", label: "lead-to-PAN" },
@@ -26,10 +27,9 @@ export const work: WorkCard[] = [
     target: { kind: "soon" },
   },
   {
-    slug: "trading-insights",
-    title: "Trading Insights for FYERS",
-    summary: "Trading Insights turns a month of orders into plain-language patterns, including the habits quietly costing traders money.",
-    media: { kind: "mock", mock: "insights" },
+    slug: "wealth-view",
+    title: "Wealth view and holdings transfer for FYERS",
+    media: { kind: "mock", mock: "wealth" },
     target: { kind: "soon" },
   },
   {

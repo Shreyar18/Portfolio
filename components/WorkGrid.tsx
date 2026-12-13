@@ -4,7 +4,7 @@ import { work } from "@/content/work";
 import { getCaseStudy } from "@/content/case-studies";
 import type { CardMedia, WorkCard as Card } from "@/lib/types";
 import { ArrowUpRight } from "./Icons";
-import { InsightsMock, OnboardingMock } from "./Mocks";
+import { InsightsMock, OnboardingMock, TransferMock, WealthMock } from "./Mocks";
 import s from "./WorkGrid.module.css";
 
 export default function WorkGrid() {
@@ -12,7 +12,7 @@ export default function WorkGrid() {
     <section id="work" className="frame section" aria-labelledby="work-title">
       <h2 id="work-title" className="title-lg">Selected work</h2>
       <div className={s.grid}>
-        {work.map((card, i) => (
+        {work.filter((c) => !c.hidden).map((card, i) => (
           <div key={card.slug} style={{ "--i": i } as React.CSSProperties}><WorkCard card={card} /></div>
         ))}
       </div>
@@ -61,7 +61,8 @@ function Media({ media, lead }: { media: CardMedia; lead?: boolean }) {
     );
   }
   if (media.kind === "mock") {
-    return <div className={s.mock}>{media.mock === "insights" ? <InsightsMock /> : <OnboardingMock />}</div>;
+    const M = { insights: InsightsMock, onboarding: OnboardingMock, wealth: WealthMock, transfer: TransferMock }[media.mock];
+    return <div className={s.mock}><M /></div>;
   }
   const { image, background } = media;
   return (

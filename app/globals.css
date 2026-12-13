@@ -90,6 +90,8 @@
     text-rendering: optimizeLegibility;
   }
   img, video, svg { display: block; max-width: 100%; }
+  /* Keeps images in proportion even if a component style fails to load */
+  img { height: auto; }
   a { color: inherit; text-decoration: none; }
   h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
   ul, ol { padding: 0; }

@@ -19,7 +19,7 @@ export type Image = {
 export type CardMedia =
   | { kind: "image"; image: Image; background?: string }
   | { kind: "video"; src: string; poster?: string; label: string }
-  | { kind: "mock"; mock: "insights" | "onboarding" };
+  | { kind: "mock"; mock: "insights" | "onboarding" | "wealth" | "transfer" };
 
 export type WorkCard = {
   slug: string;
@@ -33,6 +33,8 @@ export type WorkCard = {
   target: { kind: "case" } | { kind: "external"; href: string } | { kind: "soon" };
   /** Lead card spans the full width. */
   lead?: boolean;
+  /** Hidden cards stay in the file but don't show. */
+  hidden?: boolean;
 };
 
 export type Role = { title: string; from: string; to: string };
@@ -42,7 +44,10 @@ export type SideProject = { title: string; body: Rich; href: string; linkLabel: 
 
 export type Profile = {
   name: string;
-  headline: { lines: string[]; emphasis: string };  // last word of the last line is set in italic
+  /** Hero, top to bottom: a small italic greeting, the big name line, a role line, then the intro. */
+  greeting: string;
+  title: string;
+  role: Rich;
   intro: Rich;
   portrait: Image;
   /** Small round photo in the nav. */
@@ -61,13 +66,17 @@ export type Block =
   | { type: "h3"; text: string; id?: string; menu?: string }
   | { type: "list"; items: Rich[] }
   /** caption: one sentence, "[what is on screen], so [who] can [do what]". */
-  | { type: "figure"; images: Image[]; size?: "full" | "small"; caption?: string }
+    | { type: "figure"; images: Image[]; size?: "full" | "small"; caption?: string }
+  /** Separate image cards side by side (one column on phones), each with its own background. */
+  | { type: "figureCards"; cards: { images: Image[]; background?: string }[]; caption?: string }
   | { type: "roleTeam"; role: Rich; team: string[] }
+  /** Project facts in one card: small label on top, value (or a list of values) below. */
+  | { type: "facts"; items: { label: string; value: Rich | string[] }[] }
   | { type: "outcomes"; items: { value: string; label: string }[] }
   | { type: "decisions"; items: { art: DecisionArt; text: Rich }[] }
   | { type: "steps"; items: Step[] }
   /** Cards with a line drawing on top, a title and a line of text (e.g. user types). */
-  | { type: "illustrated"; items: { art: DecisionArt; title: string; text: Rich }[] }
+  | { type: "illustrated"; items: { art?: DecisionArt; image?: Image; title: string; text: Rich }[] }
   /** Numbered cards with a short title, e.g. constraints. */
   | { type: "cards"; items: { title: string; text: Rich }[] }
   /** Short muted looping video (e.g. a click-through prototype). */

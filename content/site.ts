@@ -5,10 +5,11 @@ import type { Job, Link, Profile, SideProject } from "@/lib/types";
 
 export const profile: Profile = {
   name: "Shreya R",
-  // Her chosen headline. Don't change it without her say-so.
-  headline: { lines: ["Designer who likes", "to build, and thinks", "in"], emphasis: "systems" },
-  intro:
-    "I'm Shreya, a product designer with 4.5+ years of experience, currently at FYERS. I've also worked in gaming and B2C, on products used by **1M+ users**.",
+  // Her chosen hero (12 Dec 2026). Don't change it without her say-so.
+  greeting: "Hey there,",
+  title: "I am Shreya",
+  role: "A self-taught product designer with 4.5+ years of experience",
+  intro: "Currently at FYERS. I've also worked in gaming and B2C, on products used by **1M+ users**.",
   portrait: {
     src: "/img/portrait-trek.jpg",
     alt: "Shreya R on a mountain trek, smiling and shading her eyes from the sun, with a backpack and trekking pole",
@@ -16,9 +17,9 @@ export const profile: Profile = {
     height: 1345,
   },
   avatar: { src: "/img/about.jpg", alt: "", width: 1000, height: 1000 },
-  // Placeholder lines taken from her own About text. Replace with her lines.
-  portraitCaption: "halfway up a climb",
-  email: "rshreya.design@gmail.com",
+  // Her line (12 Dec 2026), handwritten under the polaroid.
+  portraitCaption: "Always curious. Always exploring.",
+  email: "shreyar490@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/r-shreya",
     resume: "https://drive.google.com/file/d/1bgh8Nef4t42Xf_6Ved0tOeXRxqjm5tXZ/view?usp=sharing",
@@ -27,6 +28,9 @@ export const profile: Profile = {
     instagram: "https://www.instagram.com/siireya.design/",
   },
 };
+
+// Hero background pattern. Options to compare: "topo" | "grid" | "trail".
+export const heroPattern: "topo" | "grid" | "trail" = "grid";
 
 export const nav: Link[] = [
   { label: "Work", href: "/#work" },
@@ -68,10 +72,19 @@ export const writing: Link[] = [
 ];
 
 export const about = {
-  photo: { src: "/img/about.jpg", alt: "Shreya R, outdoors on a windy day", width: 1000, height: 1000 },
+  // Her trek photos, as scrapbook prints that slide sideways while About is pinned (13 Dec 2026).
+  // focus: which part stays in view when the print crops the photo (CSS object-position).
+  photos: [
+    { src: "/img/about/trek-2.jpg", alt: "Shreya R sitting in a meadow of wildflowers below a glacier, holding a small bunch of flowers", width: 1070, height: 1200 },
+    { src: "/img/about/trek-4.jpg", alt: "Shreya R playfully raising a trekking pole over laughing friends on a mountain slope", width: 675, height: 1200, focus: "50% 30%" },
+    { src: "/img/about/trek-5.jpg", alt: "Shreya R laughing between friends playing tug of war with a trekking pole, a snow peak glowing at sunrise behind", width: 1125, height: 2000, focus: "50% 62%" },
+    { src: "/img/about/trek-3.jpg", alt: "Shreya R laughing with her hands on her head, sunset lighting the snowy ridge behind", width: 900, height: 1200 },
+    { src: "/img/about/fyers-award.jpg", alt: "Shreya R with four colleagues at the FYERS office, each holding a FYERS Force Award certificate", width: 1206, height: 1060, focus: "50% 40%" },
+  ] as { src: string; alt: string; width: number; height: number; focus?: string }[],
   title: "About me",
   paragraphs: [
-    "I'm a bit of an adventurer. Most weekends I'm out on a trek, halfway up a climb, insisting the next ridge is the last one. It never is.",
+    // Her facts (13 Dec 2026): from Udupi, grew up on the coast, loves the mountains.
+    "I'm Shreya, from Udupi. I grew up by the sea, but I love the mountains. Most weekends I'm out on a trek, halfway up a climb, insisting the next ridge is the last one. It never is.",
     "In my free time I read comics, draw my own illustrations, and play table tennis and badminton.",
   ],
   facts: [
@@ -83,18 +96,29 @@ export const about = {
 // Illustrations and brand work, shown as a strip that scrolls on its own.
 // Add images to public/img/art/ and list them here. With no images the section
 // shows grey placeholder tiles on localhost and is left out of the live site.
+// Behind the sketchbook: the painted garden, an oak desk by a window, or nothing (the white page).
+export const artworkBackdrop: "garden" | "desk" | "none" = "none";
+
 export const artwork = {
   title: "Illustration & brand work",
   items: [
+    // Ordered so each open spread pairs like shapes: squares with squares, wide ones with wide ones.
     { src: "/img/art/art-5.jpg", width: 1206, height: 1206, alt: "Illustration of a black cat asleep on a cloud-shaped cushion beside a smiling star pillow, under a window", original: { src: "/img/art/art-5-original.jpg", width: 1206, height: 1204, alt: "Original photo: a black cat asleep against a cloud-shaped cushion beside a star pillow" } },
     { src: "/img/art/art-3.jpg", width: 1206, height: 1182, alt: "Flat vector illustration of snow-covered mountains under a cloudy blue sky", original: { src: "/img/art/art-3-original.jpg", width: 1206, height: 1191, alt: "Original photo: snow-covered mountains under a cloudy sky" } },
     { src: "/img/art/art-4.jpg", width: 1206, height: 1185, alt: "Flat vector illustration of a black dog with a blue collar, mouth open, against a green background", original: { src: "/img/art/art-4-original.jpg", width: 1206, height: 1201, alt: "Original photo: a black dog with a blue collar, mouth open, in front of greenery" } },
     { src: "/img/art/art-1.jpg", width: 1206, height: 1211, alt: "Digital illustration of a smiling woman in a yellow floral kurta, chin on her hand, reaching toward a clay pot", original: { src: "/img/art/art-1-original.jpg", width: 1206, height: 1204, alt: "Original photo: the woman in a yellow floral kurta at a pottery wheel, holding clay" } },
     { src: "/img/art/art-2.jpg", width: 1206, height: 1187, alt: "Soft line illustration of a laughing girl with long pale hair and pink bows, one arm raised, with yellow sparkles" },
+    { src: "/img/art/art-8.jpg", width: 1180, height: 1197, alt: "Flat portrait of a woman with a purple, navy and coral afro, cat-eye sunglasses and gold earrings on yellow" },
     { src: "/img/art/art-6.jpg", width: 1206, height: 878, alt: "Bold flat portrait of a woman with a dark bob and round yellow glasses against purple and pink" },
+    { src: "/img/art/art-7.jpg", width: 1180, height: 821, alt: "Illustration of a woman with a dark bob at a pink laptop, surrounded by purple and magenta leaves, a bird and a coffee mug" },
+    { src: "/img/art/art-10.jpg", width: 1206, height: 1204, alt: "Silhouette of a dog's head inside a glowing white ring on a black background" },
+    { src: "/img/art/art-11.jpg", width: 1180, height: 1185, alt: "Top-down illustration of an artist's desk on purple: a palette, brushes, paint tubes, a sketchbook and a watercolour set" },
+    { src: "/img/art/art-12.jpg", width: 1206, height: 1210, alt: "Lilac landscape of layered hills, a lake, two tall trees and a white sun in a pink sky" },
+    { src: "/img/art/art-13.jpg", width: 1206, height: 1193, alt: "Fan art close-up of an anime character with white hair over one bright blue eye, collar pulled up" },
+    { src: "/img/art/art-9.jpg", width: 1206, height: 835, alt: "Night forest illustration with pink, yellow and green trees on blue branches, a pale moon and floating dots" },
   ] as {
     src: string; alt: string; width: number; height: number;
-    /** The photo the illustration was drawn from; shown on hover. */
+    /** The photo the illustration was drawn from; the folded page corner swaps to it. */
     original?: { src: string; alt: string; width: number; height: number };
   }[],
 };

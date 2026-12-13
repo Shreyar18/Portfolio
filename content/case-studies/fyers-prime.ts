@@ -44,14 +44,12 @@ export const fyersPrime: CaseStudy = {
           text: "A yearly membership for active traders. Members get brokerage-free orders up to a yearly quota, a better MTF (margin trading facility) slab, unlimited use of features that basic users get in limited amounts, premium options analytics, priority support and their own theme.",
         },
         {
-          type: "roleTeam",
-          role: "I owned the design end to end, from ideation to dev handoff and post-release feedback.",
-          team: ["Abhimanyu Rajput (Lead Product Owner)", "Mayank Agarwal (Senior Software Engineer)"],
-        },
-        { type: "h3", text: "Impact" },
-        {
-          type: "p",
-          text: "Prime opened to about 1,000 whitelisted users. The whitelist grew each week based on how many users converted, and then Prime opened to all users.",
+          type: "facts",
+          items: [
+            { label: "Role", value: "Owned the design end to end, from ideation to dev handoff and post-release feedback." },
+            { label: "Team", value: ["Abhimanyu Rajput, Lead Product Owner", "Mayank Agarwal, Senior Software Engineer"] },
+            { label: "Impact", value: "Opened to ~1,000 whitelisted users, grew weekly based on conversions, then opened to everyone." },
+          ],
         },
       ],
     },
@@ -83,8 +81,16 @@ export const fyersPrime: CaseStudy = {
         {
           type: "illustrated",
           items: [
-            { art: "basicUser", title: "Basic users", text: "Everyone on the free plan. Some features have limits." },
-            { art: "primeUser", title: "Prime members", text: "Pay yearly and get those features unlimited, plus the member benefits." },
+            {
+              image: img("avatar-basic.jpg", 1440, 960, "A 3D avatar of a trader in a cap and glasses, making a peace sign, in a plain grey ring"),
+              title: "Basic users",
+              text: "Everyone on the free plan. Some features have limits.",
+            },
+            {
+              image: img("avatar-prime.jpg", 1440, 960, "The same avatar in a yellow ring with a Prime diamond badge and confetti"),
+              title: "Prime members",
+              text: "Pay yearly and get those features unlimited, plus the member benefits.",
+            },
           ],
         },
       ],
@@ -124,7 +130,6 @@ export const fyersPrime: CaseStudy = {
       title: "Iterations",
       blocks: [
         { type: "h3", text: "FYERS One became FYERS Prime" },
-        { type: "placeholder", label: "the FYERS One designs, if you want to show them" },
         {
           type: "p",
           text: "Prime started as FYERS One. Another FYERS product already had that name, so it became FYERS Prime.",
@@ -133,6 +138,23 @@ export const fyersPrime: CaseStudy = {
         {
           type: "p",
           text: "A Manage subscription page was planned, to show the plan, renewal date and payment method, and to cancel auto-renewal. We dropped it for this version. Members turn off auto-renewal through their bank or UPI app, and invoices sit in Documents.",
+        },
+        {
+          type: "figureCards",
+          cards: [
+            {
+              background: "#e9ecff",
+              images: [img("fyers-one.jpg", 1080, 2328, "FYERS One page: the One logo, Premium Trading, a yearly plan at ₹7,599, three benefit cards and an Unlock Prime button", 240)],
+            },
+            {
+              background: "#f2f2ef",
+              images: [
+                img("manage-subscription.jpg", 1200, 595, "Manage subscription dialog: the UPI payment method marked Primary, a Cancel auto-renewal button, and two invoices to download", 320),
+                img("cancel-autorenewal.jpg", 1000, 853, "Cancel auto-renewal dialog: a reason for cancelling, a note that the plan stays active until the end of the period, and Confirm or Keep subscription", 320),
+              ],
+            },
+          ],
+          caption: "FYERS One on the left, and the dropped Manage subscription and Cancel auto-renewal dialogs on the right.",
         },
       ],
     },
@@ -171,10 +193,8 @@ export const fyersPrime: CaseStudy = {
                 {
                   type: "list",
                   items: [
-                    "**It sits in Profile** because Prime is part of your account, so the page is next to your account details.",
-                    "**The pricing panel shows the free order count up front**, before the feature list and the Basic vs Prime comparison.",
-                    "**Member testimonials sit on the page**, so the decision doesn't rest on our word alone.",
-                    "**Common questions are answered on the page**, and anything more goes to the support portal.",
+                    "**It sits in Profile**, next to your account details.",
+                    "**The free order count comes first**, before the feature list and the Basic vs Prime comparison.",
                     '**"Have a voucher?" sits beside Unlock Prime**, because coupon codes are handed out at events.',
                   ],
                 },
@@ -186,12 +206,9 @@ export const fyersPrime: CaseStudy = {
                 {
                   type: "list",
                   items: [
-                    "**Price, total with GST and frequency sit together** beside the button, so there is nothing to calculate.",
-                    "**You pay with UPI:** pick a registered bank, check the UPI ID, then approve the request in your UPI app.",
-                    "**It says up front that Prime is non-refundable** and how much the auto-renewal mandate is, instead of a bank SMS telling you later.",
-                    "**One checkbox covers the terms and the mandate.**",
-                    "**If a payment fails, you come back to the plan** with your details kept, and can retry.",
-                    "**When it succeeds, Prime and the badge switch on straight away.**",
+                    "**Price, total with GST and frequency sit together**, so there is nothing to calculate.",
+                    "**It says up front that Prime is non-refundable** and how much the auto-renewal mandate is.",
+                    "**If a payment fails, you come back to the plan** with your details kept.",
                   ],
                 },
               ],
@@ -201,22 +218,15 @@ export const fyersPrime: CaseStudy = {
               blocks: [
                 {
                   type: "p",
-                  text: "The product owners decided which features had limits and how big they were. I designed what a basic user sees when they hit one, or already have more saved than it allows.",
+                  text: "The product owners set the limits. I designed what a basic user sees when they hit one.",
                 },
                 {
                   type: "list",
                   items: [
                     "**Hitting a limit opens a bottom sheet** that explains it and offers Prime, instead of a dead end.",
-                    "**Saved screeners above the limit lock from the oldest**, so the ones you use now stay open.",
-                    "**For watchlists and baskets, you choose which ones stay open**, once.",
-                    "**Deleting an open item unlocks the next locked one**, so nothing is lost.",
-                    "**Alerts above the limit keep working**, they just can't be edited. FIA chat history stays as it was.",
-                    "**Locked items use new Prime-styled lock icons**, so it is clear what Prime would open up.",
+                    "**Items above the limit lock instead of disappearing.** Deleting an open one unlocks the next, so nothing is lost.",
+                    "**Alerts above the limit keep working**, they just can't be edited.",
                   ],
-                },
-                {
-                  type: "p",
-                  text: "**After someone joins Prime, an unlock state shows for a few days**, without getting in the way of what they were doing.",
                 },
               ],
             },
@@ -227,10 +237,7 @@ export const fyersPrime: CaseStudy = {
                   type: "list",
                   items: [
                     "**The welcome banner shows the auto-renewal date**, so renewal never comes as a surprise.",
-                    "**A counter shows how many brokerage-free orders they have used**, updated as of the last trading day.",
-                    "**Offline and virtual events, like webinars,** show their details and a button to join.",
-                    "**An MTF card nudges members to turn on MTF** if they haven't yet.",
-                    "**The same FAQs stay on the page** after joining, with a link to FYERS Support.",
+                    "**A counter shows how many brokerage-free orders they have used.**",
                     "**The Prime badge sits on your profile picture.**",
                   ],
                 },
@@ -242,9 +249,8 @@ export const fyersPrime: CaseStudy = {
                 {
                   type: "list",
                   items: [
-                    "**Two tabs keep live and upcoming events apart** from the ones already done.",
-                    "**Each card shows its state:** Join now when an event is live, Register before it starts, and a note once you've registered that the link is on its way.",
-                    "**Read more opens the full description in place**, so the list stays easy to scan.",
+                    "**Two tabs keep live and upcoming events apart** from past ones.",
+                    "**Each card shows one next step:** Join now, Register, or a note that the link is on its way.",
                   ],
                 },
               ],
@@ -252,7 +258,15 @@ export const fyersPrime: CaseStudy = {
           ],
         },
         { type: "h3", text: "A nudge had to name its benefit to earn a spot", id: "touchpoints", menu: "Touchpoints" },
-        { type: "placeholder", label: "Prime nudges on a few touchpoints, before and after joining" },
+        {
+          type: "video",
+          src: "/video/prime-nudges.mp4",
+          poster: "/img/prime/nudges-poster.jpg",
+          width: 1920,
+          height: 1080,
+          label: "Prime nudges in close-up on Markets, the menu, the MTF order window, the MTF page and the charges sheet",
+          caption: "Prime nudges on Markets, the menu, MTF orders, the MTF page and charges, each naming the benefit for that screen.",
+        },
           {
             type: "p",
             text: "Prime shows up across the product wherever one of its benefits applies: home, the menu, MTF, the order window, charges, withdrawals, portfolio and trading screens. Each of those places has two states: a pitch before you join, and a confirmation after.",

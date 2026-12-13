@@ -47,3 +47,61 @@ export function InsightsMock() {
     </div>
   );
 }
+
+const SLICES: [string, number][] = [["Stocks", 0.46], ["Mutual funds", 0.32], ["Others", 0.22]];
+
+// Wealth view card in front, the holdings transfer card tucked behind it: one project.
+export function WealthMock() {
+  return (
+    <div className={s.pair} aria-hidden="true">
+      <div className={s.pairBack}><TransferMock /></div>
+      <div className={s.pairFront}><WealthCard /></div>
+    </div>
+  );
+}
+
+function WealthCard() {
+  let at = 0;
+  return (
+    <div className={s.wealth}>
+      <strong className={s.wealthHead}>Your wealth</strong>
+      <div className={s.wealthBody}>
+        <svg className={s.donut} viewBox="0 0 42 42">
+          {SLICES.map(([name, f], i) => {
+            const el = (
+              <circle key={name} className={s[`slice${i}`]} cx="21" cy="21" r="15.9" pathLength="100"
+                strokeDasharray={`${f * 100 - 1.5} ${100 - f * 100 + 1.5}`} strokeDashoffset={25 - at * 100} />
+            );
+            at += f;
+            return el;
+          })}
+        </svg>
+        <ul className={s.legend}>
+          {SLICES.map(([name], i) => (
+            <li key={name}><i className={s[`dot${i}`]} />{name}<b /></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+const ROWS = ["Stock A", "Stock B", "Stock C"];
+
+export function TransferMock() {
+  return (
+    <div className={s.transfer} aria-hidden="true">
+      <div className={s.brokers}>
+        <span>Other broker</span>
+        <svg viewBox="0 0 24 12"><path d="M1 6h21m-5-4.5L21.5 6 17 10.5" /></svg>
+        <span className={s.to}>FYERS</span>
+      </div>
+      <ul className={s.rows}>
+        {ROWS.map((r) => (
+          <li key={r}><span>{r}</span><b /><i><Check /></i></li>
+        ))}
+      </ul>
+      <div className={s.cta}>Transfer holdings</div>
+    </div>
+  );
+}

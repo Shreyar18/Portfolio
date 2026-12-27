@@ -9,7 +9,7 @@
 .email {
   display: inline-flex; align-items: flex-start; gap: 0.2em; max-width: 100%;
   font-family: var(--display); font-weight: 400;
-  font-size: clamp(26px, 6.4vw, 68px); line-height: 1.05; letter-spacing: -0.025em;
+  font-size: clamp(18px, 6.1vw, 68px); line-height: 1.05; letter-spacing: -0.025em;
   color: var(--text);
 }
 .emailText {

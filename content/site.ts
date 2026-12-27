@@ -5,9 +5,10 @@ import type { Job, Link, Profile, SideProject } from "@/lib/types";
 
 export const profile: Profile = {
   name: "Shreya R",
-  // Her chosen hero (12 Dec 2026). Don't change it without her say-so.
-  greeting: "Hey there,",
-  title: "I am Shreya",
+  // Her chosen hero (15 Dec 2026): "SHREYA IS" + a typed word, around text-art mountains.
+  // Words are from her About facts. Don't change them without her say-so.
+  lead: "Shreya is",
+  words: ["designing", "building", "trekking", "drawing", "reading"],
   role: "A self-taught product designer with 4.5+ years of experience",
   intro: "Currently at FYERS. I've also worked in gaming and B2C, on products used by **1M+ users**.",
   portrait: {
@@ -19,7 +20,7 @@ export const profile: Profile = {
   avatar: { src: "/img/about.jpg", alt: "", width: 1000, height: 1000 },
   // Her line (12 Dec 2026), handwritten under the polaroid.
   portraitCaption: "Always curious. Always exploring.",
-  email: "shreyar490@gmail.com",
+  email: "shreyarmadivala18@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/r-shreya",
     resume: "https://drive.google.com/file/d/1bgh8Nef4t42Xf_6Ved0tOeXRxqjm5tXZ/view?usp=sharing",

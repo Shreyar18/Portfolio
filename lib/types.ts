@@ -44,9 +44,9 @@ export type SideProject = { title: string; body: Rich; href: string; linkLabel: 
 
 export type Profile = {
   name: string;
-  /** Hero, top to bottom: a small italic greeting, the big name line, a role line, then the intro. */
-  greeting: string;
-  title: string;
+  /** Hero: "lead" sits left of the text-art mountains, "words" type out one by one on the right. */
+  lead: string;
+  words: string[];
   role: Rich;
   intro: Rich;
   portrait: Image;

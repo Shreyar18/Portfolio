@@ -204,35 +204,6 @@
   .scene, .lawn, .book, .plate, .controls { transition: none; }
 }
 
-/* ── Butterflies ── */
-.flutter { position: absolute; inset: 0; pointer-events: none; }
-.fly { position: absolute; z-index: 1; width: clamp(22px, 2.4vw, 32px); opacity: 0; transition: opacity 1.2s var(--ease) 0.6s; }
-.garden:not([data-stage="0"]) .fly { opacity: 1; }
-.fly0, .fly2 { z-index: -1; }
-.bob { display: block; }
-.butterfly { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 6px 4px rgba(30, 35, 15, 0.18)); }
-.wingL { transform-origin: 0 0; transform-box: view-box; }
-.wingR { transform-origin: 0 0; transform-box: view-box; }
-@media (prefers-reduced-motion: no-preference) {
-  .wingL, .wingR { animation: flap 0.26s ease-in-out infinite alternate; }
-  .bob { animation: bob 1.6s ease-in-out infinite alternate; }
-  .fly0 { animation: path0 26s ease-in-out infinite; }
-  .fly1 { animation: path1 21s ease-in-out -6s infinite; }
-  .fly2 { animation: path2 30s ease-in-out -12s infinite; }
-  .fly3 { animation: path3 24s ease-in-out -3s infinite; }
-  .fly1 .wingL, .fly1 .wingR { animation-duration: 0.22s; }
-  .fly3 .wingL, .fly3 .wingR { animation-duration: 0.3s; }
-}
-@keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(0.18); } }
-@keyframes bob { from { translate: 0 -5px; rotate: -6deg; } to { translate: 0 6px; rotate: 8deg; } }
-@keyframes path0 { 0% { left: -4%; top: 30%; } 25% { left: 18%; top: 14%; } 50% { left: 34%; top: 26%; } 75% { left: 12%; top: 40%; } 100% { left: -4%; top: 30%; } }
-@keyframes path1 { 0% { left: 92%; top: 22%; } 30% { left: 76%; top: 46%; } 55% { left: 86%; top: 72%; } 80% { left: 97%; top: 40%; } 100% { left: 92%; top: 22%; } }
-@keyframes path2 { 0% { left: 62%; top: 8%; } 33% { left: 46%; top: 16%; } 66% { left: 70%; top: 12%; } 100% { left: 62%; top: 8%; } }
-@keyframes path3 { 0% { left: 6%; top: 78%; } 35% { left: 22%; top: 62%; } 70% { left: 14%; top: 86%; } 100% { left: 6%; top: 78%; } }
-@media (prefers-reduced-motion: reduce) {
-  .fly0 { left: 10%; top: 22%; } .fly1 { left: 88%; top: 36%; } .fly2 { left: 60%; top: 9%; } .fly3 { left: 8%; top: 76%; }
-}
-
 /* ── No backdrop: the book rests on the white page ── */
 .garden[data-backdrop="none"] { padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(56px, 7vw, 96px); }
 .garden[data-backdrop="none"] .scene { display: none; }

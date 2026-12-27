@@ -143,7 +143,6 @@ export default function Artwork() {
             </linearGradient>
           </defs>
         </svg>
-        <Butterflies />
         <div className={s.lawn}>
           <div className={`${s.book} ${per === 1 ? s.single : ""}`} data-turning={turn?.dir}>
             <div className={s.stack} aria-hidden="true" />
@@ -258,35 +257,5 @@ function Arrow({ dir }: { dir: "left" | "right" }) {
     <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {dir === "left" ? <path d="M12 4.5 6.5 10l5.5 5.5" /> : <path d="M8 4.5l5.5 5.5L8 15.5" />}
     </svg>
-  );
-}
-
-// A few butterflies drifting over the garden. Two fly behind the book, two in front.
-const WINGS: [string, string][] = [["#f2d27a", "#c9a24a"], ["#f6f1e6", "#b8b0a0"], ["#a9c3e8", "#6f8fbf"], ["#f0b593", "#c98463"]];
-
-function Butterflies() {
-  return (
-    <div className={s.flutter} aria-hidden="true">
-      {WINGS.map(([fill, edge], i) => (
-        <span key={i} className={`${s.fly} ${s[`fly${i}`]}`}>
-          <span className={s.bob}>
-            <svg className={s.butterfly} viewBox="-20 -16 40 32">
-              <g className={s.wingL}>
-                <path d="M-1 -1 C-8 -15, -20 -13, -17 -3 C-15 2, -7 2, -1 1 Z" fill={fill} stroke={edge} strokeWidth="0.8" />
-                <path d="M-1 1 C-9 3, -15 11, -9 13 C-5 14, -2 8, -1 2 Z" fill={fill} stroke={edge} strokeWidth="0.8" />
-                <circle cx="-11" cy="-6" r="1.6" fill={edge} opacity="0.55" />
-              </g>
-              <g className={s.wingR}>
-                <path d="M1 -1 C8 -15, 20 -13, 17 -3 C15 2, 7 2, 1 1 Z" fill={fill} stroke={edge} strokeWidth="0.8" />
-                <path d="M1 1 C9 3, 15 11, 9 13 C5 14, 2 8, 1 2 Z" fill={fill} stroke={edge} strokeWidth="0.8" />
-                <circle cx="11" cy="-6" r="1.6" fill={edge} opacity="0.55" />
-              </g>
-              <ellipse cx="0" cy="1" rx="1.1" ry="7" fill="#3b3128" />
-              <path d="M-0.5 -5.5 C-2 -9, -4 -11, -5 -12 M0.5 -5.5 C2 -9, 4 -11, 5 -12" stroke="#3b3128" strokeWidth="0.6" fill="none" />
-            </svg>
-          </span>
-        </span>
-      ))}
-    </div>
   );
 }
